@@ -386,6 +386,99 @@
   .it-ctrls .it-primary{flex:1;}
   @media (prefers-reduced-motion:reduce){.it-rf{transition:none;}}
 
+  /* ---- Habit builder ---- */
+  #view-habit{flex:1;overflow:hidden;}
+  .hb-scroll{flex:1;overflow-y:auto;padding:4px 16px 100px;}
+  .hb-card{background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border:1px solid var(--glass-border);border-radius:20px;box-shadow:var(--glass-shadow);}
+  .hb-hero{padding:14px 16px;margin-bottom:12px;background-image:linear-gradient(135deg,rgba(255,122,69,.16),rgba(227,180,92,.10));}
+  .hb-lvl{display:flex;align-items:center;gap:12px;}
+  .hb-lvl-n{flex:none;min-width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#ff7a45,#e3b45c);color:#2e1e13;font:700 17px 'Space Grotesk',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(255,122,69,.35);}
+  .hb-xp{flex:1;min-width:0;}
+  .hb-xp-bar{height:9px;border-radius:9px;background:var(--glass-border);overflow:hidden;}
+  .hb-xp-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff7a45,#e3b45c);transition:width .6s cubic-bezier(.2,.9,.3,1);}
+  .hb-xp-t{font-size:11.5px;color:var(--muted);margin-top:5px;}
+  .hb-msg{font-size:13.5px;font-weight:600;margin-top:12px;line-height:1.5;}
+  .hb-ringrow{display:flex;align-items:center;gap:16px;padding:14px 16px;margin-bottom:6px;}
+  .hb-ringwrap{position:relative;width:120px;height:120px;flex:none;}
+  .hb-ringwrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .hb-ringwrap circle{fill:none;stroke-width:11;}
+  .hb-rbg{stroke:var(--glass-border);}
+  #hb-ring-fg{stroke:url(#hbgrad);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.9,.3,1);}
+  .hb-ringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  #hb-ring-num{font:700 26px 'Space Grotesk',sans-serif;}
+  #hb-ring-sub{font-size:11px;color:var(--muted);}
+  .hb-sum{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .hb-tile{text-align:left;}
+  .hb-tile b{display:block;font:700 19px 'Space Grotesk',sans-serif;}
+  .hb-tile span{font-size:10.5px;color:var(--muted);}
+  .hb-label{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);margin:18px 2px 9px;}
+  .hb-pill{border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 12px 'Noto Sans Tamil',sans-serif;cursor:pointer;}
+  .hb-pill.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+  .hb-h{display:flex;align-items:center;gap:11px;padding:12px;margin-bottom:10px;position:relative;}
+  .hb-h.off{opacity:.5;}
+  .hb-h.done{box-shadow:var(--glass-shadow),inset 3px 0 0 var(--c);}
+  .hb-h.pop{animation:hbPop .5s ease;}
+  .hb-em{flex:none;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--c) 22%,transparent);display:flex;align-items:center;justify-content:center;font-size:22px;}
+  .hb-body{flex:1;min-width:0;}
+  .hb-nm{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .hb-meta{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .hb-bar{height:6px;border-radius:6px;background:var(--glass-border);margin-top:7px;overflow:hidden;}
+  .hb-bar i{display:block;height:100%;border-radius:6px;background:var(--c);transition:width .6s;}
+  .hb-sub{font-size:10.5px;color:var(--muted);margin-top:3px;}
+  .hb-fire{display:inline-block;transform-origin:50% 90%;animation:hbFlame 1s ease-in-out infinite alternate;}
+  .hb-edit{flex:none;width:30px;height:34px;border:none;background:none;color:var(--muted);font-size:20px;cursor:pointer;}
+  .hb-chk{flex:none;width:42px;height:42px;border-radius:14px;border:2px solid var(--c);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .15s;}
+  .hb-chk:active{transform:scale(.88);}
+  .hb-chk:disabled{opacity:.4;cursor:default;}
+  .hb-chk.on{background:var(--c);}
+  .hb-chk svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;}
+  .hb-chk.on svg{opacity:1;stroke-dasharray:24;stroke-dashoffset:0;}
+  .hb-chk.just svg{animation:hbDraw .35s ease-out;}
+  .hb-cal{padding:12px;}
+  .hb-calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px;font-weight:700;}
+  .hb-calhead button{width:32px;height:32px;border-radius:10px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);cursor:pointer;}
+  .hb-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+  .hb-dw{text-align:center;font-size:10.5px;color:var(--muted);}
+  .hb-cell{position:relative;aspect-ratio:1;border-radius:10px;border:1px solid var(--glass-border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;overflow:hidden;}
+  .hb-cell::before{content:'';position:absolute;inset:0;background:var(--accent);opacity:var(--f,0);}
+  .hb-cell>*{position:relative;}
+  .hb-cell.today{outline:2px solid var(--ink);outline-offset:-2px;}
+  .hb-cell.fut{opacity:.35;}
+  .hb-cell small{font-size:9.5px;font-weight:500;}
+  .hb-cell.full{color:var(--on-accent);}
+  .hb-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+  .hb-tiles .hb-card{padding:12px 14px;}
+  .hb-tiles b{display:block;font:700 22px 'Space Grotesk',sans-serif;}
+  .hb-tiles span{font-size:11px;color:var(--muted);}
+  .hb-chart{display:flex;align-items:flex-end;gap:4px;height:90px;padding:6px 0;}
+  .hb-chart div{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#ff7a45,#e3b45c);min-height:3px;}
+  .hb-chartl{display:flex;gap:4px;font-size:9px;color:var(--muted);}
+  .hb-chartl span{flex:1;text-align:center;}
+  .hb-row{margin-top:12px;}
+  .hb-row .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;}
+  .hb-row .m{font-size:10.5px;color:var(--muted);margin-top:2px;}
+  .hb-ins{font-size:12.5px;line-height:1.6;margin-top:12px;color:var(--ink);}
+  .hb-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+  .hb-badge{padding:12px 6px;text-align:center;}
+  .hb-badge .e{font-size:26px;}
+  .hb-badge .n{font-size:10.5px;font-weight:600;margin-top:4px;}
+  .hb-badge.lock{opacity:.35;filter:grayscale(1);}
+  .hb-sw{display:flex;gap:9px;flex-wrap:wrap;}
+  .hb-sw button{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;}
+  .hb-sw button.on{border-color:var(--ink);}
+  .hb-days{display:flex;gap:6px;}
+  .hb-days button{flex:1;padding:9px 0;border-radius:10px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);font:600 12px 'Noto Sans Tamil',sans-serif;cursor:pointer;}
+  .hb-days button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+  #hb-confetti{position:fixed;inset:0;pointer-events:none;z-index:300;}
+  #hb-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translate(-50%,-140%);max-width:90vw;padding:11px 16px;border-radius:14px;background:var(--glass-bg-strong);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);font-size:13px;font-weight:700;z-index:310;transition:transform .4s cubic-bezier(.2,.9,.3,1);text-align:center;}
+  #hb-toast.show{transform:translate(-50%,0);}
+  .hb-xpf{position:fixed;font:700 14px 'Space Grotesk',sans-serif;color:#e3b45c;pointer-events:none;z-index:250;animation:hbUp .9s ease-out forwards;text-shadow:0 1px 4px rgba(0,0,0,.4);}
+  @keyframes hbPop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+  @keyframes hbDraw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+  @keyframes hbUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
+  @keyframes hbFlame{from{transform:scale(1) rotate(-4deg);filter:brightness(1)}to{transform:scale(1.22) rotate(5deg);filter:brightness(1.3)}}
+  @media (prefers-reduced-motion:reduce){.hb-fire,.hb-h.pop,.hb-chk.just svg{animation:none;}.hb-xp-bar i,#hb-ring-fg,.hb-bar i{transition:none;}}
+
   nav.tabbar{
     display:flex; background:var(--glass-bg-strong); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:none; border-top:1px solid var(--glass-border); padding:10px 16px calc(10px + env(safe-area-inset-bottom));
     box-shadow: 0 -6px 20px rgba(0,0,0,0.12);
@@ -454,7 +547,7 @@
 </style>
 </head>
 <body>
-<div id="build-version" style="position:fixed; bottom:4px; right:8px; font-size:8px; color:var(--muted); opacity:0.45; z-index:999; font-family:'JetBrains Mono',monospace; pointer-events:none;">v12</div>
+<div id="build-version" style="position:fixed; bottom:4px; right:8px; font-size:8px; color:var(--muted); opacity:0.45; z-index:999; font-family:'JetBrains Mono',monospace; pointer-events:none;">v13</div>
 <div class="app">
   <header>
     <div class="top-row">
@@ -615,6 +708,40 @@
     </div>
   </div>
 
+  <!-- HABIT VIEW -->
+  <div class="view" id="view-habit">
+    <div class="hb-scroll">
+      <div class="hb-card hb-hero">
+        <div class="hb-lvl"><div class="hb-lvl-n" id="hb-lvl">Lv 1</div>
+          <div class="hb-xp"><div class="hb-xp-bar"><i id="hb-xpbar" style="width:0%"></i></div><div class="hb-xp-t" id="hb-xpt"></div></div></div>
+        <div class="hb-msg" id="hb-msg"></div>
+      </div>
+      <div class="hb-card hb-ringrow">
+        <div class="hb-ringwrap">
+          <svg viewBox="0 0 120 120"><defs><linearGradient id="hbgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#e3b45c"/></linearGradient></defs>
+            <circle class="hb-rbg" cx="60" cy="60" r="52"/><circle id="hb-ring-fg" cx="60" cy="60" r="52"/></svg>
+          <div class="hb-ringc"><div id="hb-ring-num">0/0</div><div id="hb-ring-sub">இன்று</div></div>
+        </div>
+        <div class="hb-sum">
+          <div class="hb-tile"><b id="hb-t-streak">0</b><span>🔥 தற்போதைய streak</span></div>
+          <div class="hb-tile"><b id="hb-t-best">0</b><span>🏆 நீண்ட streak</span></div>
+          <div class="hb-tile"><b id="hb-t-rate">0%</b><span>நிறைவு விகிதம்</span></div>
+          <div class="hb-tile"><b id="hb-t-xp">0</b><span>⭐ XP</span></div>
+        </div>
+      </div>
+      <div class="hb-label"><span>இன்றைய பழக்கங்கள்</span><button class="hb-pill" id="hb-add">+ புதியது</button></div>
+      <div id="hb-list"></div>
+      <div class="hb-label"><span>பழக்க காலண்டர்</span><span><button class="hb-pill on" id="hb-mw">வாரம்</button> <button class="hb-pill" id="hb-mm">மாதம்</button></span></div>
+      <div class="hb-card hb-cal"><div class="hb-calhead"><button id="hb-prev" aria-label="முன்">&#8249;</button><span id="hb-caltitle"></span><button id="hb-next" aria-label="பின்">&#8250;</button></div><div class="hb-grid" id="hb-cal"></div></div>
+      <div class="hb-label"><span>புள்ளிவிவரம்</span></div>
+      <div id="hb-stats"></div>
+      <div class="hb-label"><span>பேட்ஜ்கள்</span></div>
+      <div class="hb-badges" id="hb-badges"></div>
+    </div>
+  </div>
+  <canvas id="hb-confetti"></canvas>
+  <div id="hb-toast"></div>
+
   <button class="fab" id="fab-add">+</button>
   <button class="fab" id="fab-expense" style="display:none;">+</button>
 
@@ -635,7 +762,32 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
       டைமர்
     </button>
+    <button class="tab-btn" data-tab="habit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>
+      பழக்கம்
+    </button>
   </nav>
+</div>
+
+<!-- Habit Modal -->
+<div class="modal-overlay" id="hb-modal-overlay">
+  <div class="modal" style="max-height:92vh;overflow-y:auto;">
+    <h2 id="hb-m-title">புதிய பழக்கம்</h2>
+    <div class="field-row">
+      <div class="field" style="flex:0 0 76px;"><label>ஐகான்</label><input type="text" id="hb-f-emoji" maxlength="4" value="⭐"></div>
+      <div class="field"><label>பெயர்</label><input type="text" id="hb-f-name" placeholder="எ.கா. தியானம்"></div>
+    </div>
+    <div class="field"><label>நிறம்</label><div class="hb-sw" id="hb-sw"></div></div>
+    <div class="field"><label>அட்டவணை</label>
+      <select id="hb-f-type"><option value="daily">தினமும்</option><option value="days">குறிப்பிட்ட நாட்கள்</option><option value="weekly">வாரத்திற்கு இத்தனை முறை</option></select></div>
+    <div class="field" id="hb-days-wrap" style="display:none;"><div class="hb-days" id="hb-days"></div></div>
+    <div class="field" id="hb-per-wrap" style="display:none;"><label>வாரத்திற்கு (1-7)</label><input type="number" id="hb-f-per" min="1" max="7" value="5" inputmode="numeric"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="hb-m-del" style="display:none;color:var(--danger);">நீக்கு</button>
+      <button class="btn btn-secondary" id="hb-m-cancel">ரத்து</button>
+      <button class="btn btn-primary" id="hb-m-save">சேமி</button>
+    </div>
+  </div>
 </div>
 
 <!-- Add/Edit Expense Modal -->
@@ -1208,6 +1360,241 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running){
 drawSnd();drawSetup();
 })();
 
+// ============ Habit Builder ============
+(function(){
+const $=id=>document.getElementById(id);
+const P=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate());
+const pd=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const ad=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const ws=d=>ad(d,-((d.getDay()+6)%7));
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DW=['ஞா','தி','செ','பு','வி','வெ','ச'], DWL=['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];
+const COLS=['#ff7a45','#e3b45c','#4fc3a1','#6aa8ff','#c77dff','#ff6b8b'];
+let habits=ld('hb-habits',null), log=ld('hb-log',{}), calMode='week', calOff=0, editing=null, selCol=COLS[0], selDays=[];
+if(!habits){
+  const c=dk(today());
+  habits=[
+    {id:'h1',emoji:'🌅',name:'சீக்கிரம் எழுந்திரு',color:'#e3b45c',type:'daily',days:[],per:7,created:c},
+    {id:'h2',emoji:'🚶',name:'12,000 அடிகள்',color:'#4fc3a1',type:'daily',days:[],per:7,created:c},
+    {id:'h3',emoji:'🥗',name:'ஜங்க் உணவு வேண்டாம்',color:'#7bd88f',type:'daily',days:[],per:7,created:c},
+    {id:'h4',emoji:'🏃',name:'2 கி.மீ ஓடு',color:'#ff7a45',type:'daily',days:[],per:7,created:c},
+    {id:'h5',emoji:'🏋️',name:'வாரம் 5 நாள் ஜிம்',color:'#c77dff',type:'weekly',days:[],per:5,created:c}
+  ];
+  sv('hb-habits',habits);
+}
+const done=(h,k)=>!!(log[k]&&log[k].indexOf(h.id)>-1);
+const due=(h,d)=>h.type==='days'?h.days.indexOf(d.getDay())>-1:true;
+const isReq=(h,d)=>h.type!=='weekly'&&due(h,d)&&dk(d)>=h.created;
+function wcount(h,w){let c=0;const tk=dk(today());for(let i=0;i<7;i++){const k=dk(ad(w,i));if(k<=tk&&done(h,k))c++}return c}
+function units(h){
+  const t=today(),tk=dk(t),out=[];
+  if(h.type==='weekly'){
+    const cw=ws(t);
+    for(let w=ws(pd(h.created));w<=cw;w=ad(w,7)){const c=wcount(h,w),cur=dk(w)===dk(cw);out.push({met:c>=h.per,pend:cur&&c<h.per})}
+  }else{
+    for(let d=pd(h.created);d<=t;d=ad(d,1)){if(!due(h,d))continue;const k=dk(d),dn=done(h,k);out.push({met:dn,pend:k===tk&&!dn})}
+  }
+  return out;
+}
+function st(h){
+  const u=units(h);let cur=0,run=0,best=0;
+  for(let i=u.length-1;i>=0;i--){if(u[i].pend)continue;if(u[i].met)cur++;else break}
+  u.forEach(x=>{if(x.met){run++;if(run>best)best=run}else run=0});
+  const tot=u.filter(x=>!x.pend).length,met=u.filter(x=>x.met).length;
+  return {cur,best,tot,met,rate:tot?met/tot:0};
+}
+function reqToday(){const t=today(),tk=dk(t);return habits.filter(h=>h.type==='weekly'?(wcount(h,ws(t))<h.per||done(h,tk)):due(h,t))}
+function allDone(){const r=reqToday(),tk=dk(today());return r.length>0&&r.every(h=>done(h,tk))}
+function totals(){
+  let comps=0,perfect=0;
+  Object.keys(log).forEach(k=>{
+    const n=log[k].filter(id=>habits.some(h=>h.id===id)).length;comps+=n;
+    const d=pd(k),req=habits.filter(h=>isReq(h,d));
+    if(req.length&&req.every(h=>done(h,k)))perfect++;
+  });
+  const xp=comps*10+perfect*25;
+  return {comps,perfect,xp,lvl:Math.floor(xp/150)+1,into:xp%150};
+}
+const BADGES=[
+  ['first','🌱','முதல் அடி',t=>t.comps>=1],['s3','🔥','3 நாள் தீ',(t,b)=>b>=3],['s7','⚡','7 நாள் வேகம்',(t,b)=>b>=7],
+  ['s14','💎','14 நாள் உறுதி',(t,b)=>b>=14],['s30','👑','30 நாள் சாம்பியன்',(t,b)=>b>=30],['perf','🎯','சரியான நாள்',t=>t.perfect>=1],
+  ['c50','💪','50 நிறைவுகள்',t=>t.comps>=50],['p7','🏆','7 சரியான நாட்கள்',t=>t.perfect>=7],['c200','🚀','200 நிறைவுகள்',t=>t.comps>=200]
+];
+function toast(m){const e=$('hb-toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3200)}
+function confetti(n){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=$('hb-confetti'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const ps=Array.from({length:n||100},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*13,vy:-Math.random()*14-4,s:Math.random()*7+5,c:COLS[Math.random()*6|0],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:0}));
+  (function f(){
+    cx.clearRect(0,0,cv.width,cv.height);let alive=false;
+    ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l++;
+      if(p.y<cv.height+20&&p.l<140){alive=true;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.l/140);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()}});
+    if(alive)requestAnimationFrame(f);else cx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+function checkBadges(quiet){
+  const t=totals(),b=Math.max(0,...habits.map(h=>st(h).best)),have=ld('hb-badges',[]);
+  BADGES.forEach(x=>{if(x[3](t,b)&&have.indexOf(x[0])<0){have.push(x[0]);if(!quiet){toast('🏅 புதிய பேட்ஜ்: '+x[1]+' '+x[2]);confetti(60)}}});
+  sv('hb-badges',have);return have;
+}
+function msg(){
+  const r=reqToday(),tk=dk(today()),pend=r.filter(h=>!done(h,tk));
+  if(!habits.length)return '➕ முதல் பழக்கத்தை சேர்த்து பயணத்தைத் தொடங்கு!';
+  if(!r.length)return '😌 இன்று ஓய்வு நாள். நாளை மீண்டும் தீ மூட்டு!';
+  if(!pend.length)return '🎉 அருமை! இன்றைய எல்லா பழக்கங்களும் முடிந்தது. நீ தொடர்ச்சியாக வளர்கிறாய்!';
+  const top=pend.map(h=>({h,s:st(h).cur})).sort((a,b)=>b.s-a.s)[0];
+  if(top.s>0)return '🔥 '+top.s+' streak ஆபத்தில்! "'+esc(top.h.name)+'" செய்து காப்பாற்று.';
+  return pend.length===r.length?'💪 ஒரு சிறிய அடி போதும் — இன்றே தொடங்கு!':'⚡ இன்னும் '+pend.length+' மட்டுமே! முடித்துவிடு.';
+}
+function render(pop){
+  const t=today(),tk=dk(t),r=reqToday(),dn=r.filter(h=>done(h,tk)).length;
+  const C=2*Math.PI*52,tt=totals(),sts=habits.map(st);
+  const fg=$('hb-ring-fg');fg.style.strokeDasharray=C;fg.style.strokeDashoffset=C*(1-(r.length?dn/r.length:0));
+  $('hb-ring-num').textContent=dn+'/'+r.length;$('hb-ring-sub').textContent=r.length&&dn===r.length?'🎉 முடிந்தது':'இன்று';
+  $('hb-lvl').textContent='Lv '+tt.lvl;$('hb-xpbar').style.width=(tt.into/150*100)+'%';
+  $('hb-xpt').textContent=tt.xp+' XP · அடுத்த நிலைக்கு '+(150-tt.into);
+  $('hb-msg').textContent=msg();
+  const tot=sts.reduce((s,x)=>s+x.tot,0),met=sts.reduce((s,x)=>s+x.met,0);
+  $('hb-t-streak').textContent=Math.max(0,...sts.map(x=>x.cur));$('hb-t-best').textContent=Math.max(0,...sts.map(x=>x.best));
+  $('hb-t-rate').textContent=tot?Math.round(met/tot*100)+'%':'—';$('hb-t-xp').textContent=tt.xp;
+  const L=$('hb-list');
+  L.innerHTML=habits.length?habits.map((h,i)=>{
+    const s=sts[i],dueT=h.type==='weekly'?true:due(h,t),dd=done(h,tk),wk=h.type==='weekly';
+    let pct,sub;
+    if(wk){const c=wcount(h,ws(t));pct=Math.min(100,c/h.per*100);sub='இந்த வாரம் '+c+'/'+h.per}
+    else{let q=0,w=0;for(let j=0;j<7;j++){const d=ad(t,-j);if(isReq(h,d)){q++;if(done(h,dk(d)))w++}}pct=q?w/q*100:0;sub='7 நாள்: '+w+'/'+q}
+    const sched=wk?'வாரம் '+h.per+' முறை':h.type==='days'?h.days.map(d=>DW[d]).join(' '):'தினமும்';
+    const u=wk?' வாரம்':' நாள்';
+    return '<div class="hb-card hb-h'+(dueT?'':' off')+(dd?' done':'')+(pop===h.id?' pop':'')+'" data-id="'+h.id+'" style="--c:'+h.color+'">'
+     +'<div class="hb-em">'+esc(h.emoji)+'</div><div class="hb-body"><div class="hb-nm">'+esc(h.name)+'</div>'
+     +'<div class="hb-meta">'+sched+' · '+(s.cur>0?'<span class="hb-fire">🔥</span>'+s.cur+u:'streak இல்லை')+' · 🏆'+s.best+'</div>'
+     +'<div class="hb-bar"><i style="width:'+pct+'%"></i></div><div class="hb-sub">'+sub+'</div></div>'
+     +'<button class="hb-edit" data-edit="'+h.id+'" aria-label="திருத்து">⋯</button>'
+     +'<button class="hb-chk'+(dd?' on':'')+(pop===h.id&&dd?' just':'')+'" data-chk="'+h.id+'"'+(dueT?'':' disabled')+' aria-label="முடிந்தது"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></div>';
+  }).join(''):'<div class="hb-sub" style="text-align:center;padding:18px;">பழக்கங்கள் இல்லை</div>';
+  renderCal();renderStats(sts,tt);renderBadges();
+}
+function renderCal(){
+  const t=today(),tk=dk(t);let cells=[],title='';
+  const info=d=>{const k=dk(d),req=habits.filter(h=>isReq(h,d)),dn=(log[k]||[]).filter(id=>habits.some(h=>h.id===id)).length;
+    return {k,req:req.length,dn,f:req.length?Math.min(1,dn/req.length):(dn>0?1:0)}};
+  if(calMode==='week'){
+    const s=ad(ws(t),calOff*7);title=s.getDate()+'/'+(s.getMonth()+1)+' – '+ad(s,6).getDate()+'/'+(ad(s,6).getMonth()+1);
+    for(let i=0;i<7;i++){const d=ad(s,i),x=info(d),fut=dk(d)>tk;
+      cells.push('<div><div class="hb-dw">'+DW[d.getDay()]+'</div><div class="hb-cell'+(x.k===tk?' today':'')+(fut?' fut':'')+(x.f>=1?' full':'')+'" style="--f:'+(fut?0:x.f)+'"><span>'+d.getDate()+'</span><small>'+(fut?'':x.dn+(x.req?'/'+x.req:''))+'</small></div></div>')}
+  }else{
+    const m=new Date(t.getFullYear(),t.getMonth()+calOff,1);title=m.getFullYear()+' · '+(m.getMonth()+1)+' மாதம்';
+    const mon=['தி','செ','பு','வி','வெ','ச','ஞா'];
+    mon.forEach(x=>cells.push('<div class="hb-dw">'+x+'</div>'));
+    for(let i=0;i<(m.getDay()+6)%7;i++)cells.push('<div></div>');
+    const n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+    for(let i=1;i<=n;i++){const d=new Date(m.getFullYear(),m.getMonth(),i),x=info(d),fut=dk(d)>tk;
+      cells.push('<div class="hb-cell'+(x.k===tk?' today':'')+(fut?' fut':'')+(x.f>=1?' full':'')+'" style="--f:'+(fut?0:x.f)+'"><span>'+i+'</span></div>')}
+  }
+  $('hb-caltitle').textContent=title;$('hb-cal').innerHTML=cells.join('');
+  $('hb-mw').classList.toggle('on',calMode==='week');$('hb-mm').classList.toggle('on',calMode==='month');
+}
+function renderStats(sts,tt){
+  const t=today(),days=[];
+  for(let i=13;i>=0;i--){const d=ad(t,-i),k=dk(d);days.push({d,n:(log[k]||[]).filter(id=>habits.some(h=>h.id===id)).length})}
+  const mx=Math.max(1,...days.map(x=>x.n));
+  const wd=[0,0,0,0,0,0,0];Object.keys(log).forEach(k=>{wd[pd(k).getDay()]+=log[k].length});
+  const bw=wd.indexOf(Math.max(...wd));
+  const rated=habits.map((h,i)=>({h,s:sts[i]})).filter(x=>x.s.tot>=3).sort((a,b)=>b.s.rate-a.s.rate);
+  let ins='';
+  if(wd[bw]>0)ins+='📅 சிறந்த நாள்: <b>'+DWL[bw]+'</b><br>';
+  if(rated.length>1){ins+='🌟 வலிமையான பழக்கம்: <b>'+esc(rated[0].h.name)+'</b> ('+Math.round(rated[0].s.rate*100)+'%)<br>';
+    const w=rated[rated.length-1];ins+='🎯 கவனம் தேவை: <b>'+esc(w.h.name)+'</b> ('+Math.round(w.s.rate*100)+'%)'}
+  if(!ins)ins='சில நாட்கள் பதிவு செய்தால் இங்கே நுண்ணறிவுகள் தோன்றும் 📈';
+  $('hb-stats').innerHTML='<div class="hb-card" style="padding:14px;"><div class="hb-sub" style="margin:0 0 4px;">கடந்த 14 நாட்கள் · நிறைவுகள்</div>'
+    +'<div class="hb-chart">'+days.map(x=>'<div title="'+x.n+'" style="height:'+(x.n/mx*100)+'%"></div>').join('')+'</div>'
+    +'<div class="hb-chartl">'+days.map((x,i)=>'<span>'+(i%2?'':x.d.getDate())+'</span>').join('')+'</div>'
+    +habits.map((h,i)=>{const s=sts[i];return '<div class="hb-row" style="--c:'+h.color+'"><div class="t"><span>'+esc(h.emoji)+' '+esc(h.name)+'</span><span>'+(s.tot?Math.round(s.rate*100)+'%':'—')+'</span></div><div class="hb-bar"><i style="width:'+s.rate*100+'%"></i></div><div class="m">🔥 '+s.cur+' · 🏆 '+s.best+' · '+s.met+'/'+s.tot+' நிறைவு</div></div>'}).join('')
+    +'<div class="hb-ins">'+ins+'</div></div>';
+}
+function renderBadges(){
+  const have=ld('hb-badges',[]);
+  $('hb-badges').innerHTML=BADGES.map(x=>'<div class="hb-card hb-badge'+(have.indexOf(x[0])>-1?'':' lock')+'"><div class="e">'+x[1]+'</div><div class="n">'+x[2]+'</div></div>').join('');
+}
+function xpFloat(id){
+  const b=document.querySelector('[data-chk="'+id+'"]');if(!b)return;
+  const r=b.getBoundingClientRect(),e=document.createElement('div');e.className='hb-xpf';e.textContent='+10 XP';
+  e.style.left=(r.left-6)+'px';e.style.top=(r.top-4)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),950);
+}
+function toggle(id){
+  const k=dk(today()),was=allDone(),h=habits.find(x=>x.id===id);if(!h)return;
+  const a=log[k]||(log[k]=[]),i=a.indexOf(id);
+  if(i>-1)a.splice(i,1);else a.push(id);
+  if(!a.length)delete log[k];
+  sv('hb-log',log);render(id);
+  if(i===-1){
+    xpFloat(id);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+    const s=st(h).cur;
+    if(!was&&allDone()){confetti(130);toast('🎉 இன்றைய எல்லா பழக்கங்களும் முடிந்தது! +25 XP')}
+    else if([3,7,14,21,30,50,100].indexOf(s)>-1)toast('🔥 '+esc(h.name)+' · '+s+(h.type==='weekly'?' வாரம்':' நாள்')+' streak!');
+  }
+  checkBadges();renderBadges();
+}
+$('hb-list').addEventListener('click',e=>{
+  const c=e.target.closest('[data-chk]'),d=e.target.closest('[data-edit]');
+  if(c&&!c.disabled)toggle(c.dataset.chk);else if(d)openM(habits.find(x=>x.id===d.dataset.edit));
+});
+$('hb-mw').addEventListener('click',()=>{calMode='week';calOff=0;renderCal()});
+$('hb-mm').addEventListener('click',()=>{calMode='month';calOff=0;renderCal()});
+$('hb-prev').addEventListener('click',()=>{calOff--;renderCal()});
+$('hb-next').addEventListener('click',()=>{calOff++;renderCal()});
+function drawM(){
+  $('hb-sw').innerHTML=COLS.map(c=>'<button type="button" data-c="'+c+'" class="'+(c===selCol?'on':'')+'" style="background:'+c+'" aria-label="நிறம்"></button>').join('');
+  $('hb-days').innerHTML=DW.map((n,i)=>'<button type="button" data-d="'+i+'" class="'+(selDays.indexOf(i)>-1?'on':'')+'">'+n+'</button>').join('');
+  const ty=$('hb-f-type').value;$('hb-days-wrap').style.display=ty==='days'?'block':'none';$('hb-per-wrap').style.display=ty==='weekly'?'block':'none';
+}
+function openM(h){
+  editing=h?h.id:null;selCol=h?h.color:COLS[0];selDays=h?h.days.slice():[1,2,3,4,5];
+  $('hb-m-title').textContent=h?'பழக்கத்தை திருத்து':'புதிய பழக்கம்';
+  $('hb-f-emoji').value=h?h.emoji:'⭐';$('hb-f-name').value=h?h.name:'';$('hb-f-type').value=h?h.type:'daily';$('hb-f-per').value=h?h.per:5;
+  $('hb-m-del').style.display=h?'block':'none';drawM();$('hb-modal-overlay').classList.add('active');
+}
+const closeM=()=>$('hb-modal-overlay').classList.remove('active');
+$('hb-add').addEventListener('click',()=>openM(null));
+$('hb-m-cancel').addEventListener('click',closeM);
+$('hb-modal-overlay').addEventListener('click',e=>{if(e.target.id==='hb-modal-overlay')closeM()});
+$('hb-f-type').addEventListener('change',drawM);
+$('hb-sw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){selCol=b.dataset.c;drawM()}});
+$('hb-days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d,i=selDays.indexOf(d);if(i>-1)selDays.splice(i,1);else selDays.push(d);drawM()});
+$('hb-m-save').addEventListener('click',()=>{
+  const name=$('hb-f-name').value.trim();if(!name)return;
+  const type=$('hb-f-type').value;if(type==='days'&&!selDays.length)return;
+  const o={emoji:$('hb-f-emoji').value.trim()||'⭐',name,color:selCol,type,days:type==='days'?selDays.slice().sort():[],per:Math.min(7,Math.max(1,parseInt($('hb-f-per').value)||5))};
+  if(editing){habits=habits.map(h=>h.id===editing?Object.assign({},h,o):h)}
+  else habits.push(Object.assign({id:'h'+Date.now(),created:dk(today())},o));
+  sv('hb-habits',habits);closeM();render();checkBadges(true);
+});
+$('hb-m-del').addEventListener('click',()=>{
+  if(!editing||!confirm('இந்த பழக்கத்தை நீக்கவா? (பழைய பதிவுகள் பாதுகாக்கப்படும்)'))return;
+  habits=habits.filter(h=>h.id!==editing);sv('hb-habits',habits);closeM();render();
+});
+function remind(){
+  try{
+    if(typeof Notification==='undefined'||Notification.permission!=='granted'||typeof fireNotification!=='function')return;
+    if(new Date().getHours()<20)return;
+    const k='hb-rem-'+dk(today());if(localStorage.getItem(k))return;
+    const pend=reqToday().filter(h=>!done(h,dk(today())));if(!pend.length)return;
+    localStorage.setItem(k,'1');
+    fireNotification('🔥 streak-ஐ காப்பாற்று','இன்னும் '+pend.length+' பழக்கங்கள்: '+pend.slice(0,2).map(h=>h.name).join(', '));
+  }catch(e){}
+}
+let lastDay=dk(today());
+function tickDay(){const k=dk(today());if(k!==lastDay){lastDay=k;calOff=0;render()}remind()}
+setInterval(tickDay,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickDay()});
+window.hbRender=render;
+checkBadges(true);render();remind();
+})();
+
 // ============ Festivals & Government Holidays ============
 // Fixed-date holidays that repeat every year
 const FIXED_HOLIDAYS = [
@@ -1486,6 +1873,8 @@ function switchTab(tab){
   document.getElementById('view-day').classList.toggle('active', tab==='day');
   document.getElementById('view-expense').classList.toggle('active', tab==='expense');
   document.getElementById('view-timer').classList.toggle('active', tab==='timer');
+  document.getElementById('view-habit').classList.toggle('active', tab==='habit');
+  if(tab==='habit' && window.hbRender) window.hbRender();
   document.getElementById('month-nav').style.display = tab==='month' ? 'flex':'none';
   document.getElementById('day-nav').style.display = tab==='day' ? 'flex':'none';
   document.getElementById('expense-nav').style.display = tab==='expense' ? 'flex':'none';
