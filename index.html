@@ -316,18 +316,75 @@
     background:var(--glass-bg-strong); backdrop-filter:blur(var(--glass-blur)); -webkit-backdrop-filter:blur(var(--glass-blur)); border:1px solid var(--glass-border);
     border-radius:18px; padding:16px; margin-bottom:24px;
   }
-  .ex-summary-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
+  .ex-summary-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;}
   .ex-summary-num{font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700;}
-  .ex-summary-sub{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); margin-top:2px;}
-  .ex-summary-high{font-size:12px; color:var(--muted); margin-bottom:12px;}
-  .ex-week-chart{display:flex; align-items:flex-end; gap:5px; height:70px; margin-bottom:14px;}
-  .ex-week-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
-  .ex-week-bar{width:100%; background:var(--today-fill); border-radius:4px 4px 0 0; min-height:2px; opacity:0.85;}
-  .ex-cat-row{display:flex; align-items:center; gap:9px; padding:7px 0; border-top:1px solid var(--glass-border);}
-  .ex-cat-row:first-of-type{border-top:none;}
-  .ex-cat-name{flex:1; font-size:13px;}
-  .ex-cat-amt{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);}
+  .ex-summary-sub{font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--muted); margin-top:2px;}
   .ex-empty{text-align:center; color:var(--muted); font-size:12.5px; padding:20px 0;}
+
+  .ex-trend{display:flex; align-items:center; gap:5px; font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700;}
+  .ex-trend.up{color:var(--danger);}
+  .ex-trend.down{color:#3f7a52;}
+  .ex-trend.flat{color:var(--muted);}
+
+  .ex-donut-section{display:flex; align-items:center; gap:16px;}
+  .ex-donut-wrap{position:relative; width:130px; height:130px; flex-shrink:0;}
+  .ex-donut-wrap svg{width:100%; height:100%;}
+  .ex-donut-wrap circle{fill:none; stroke-width:16;}
+  .ex-donut-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .ex-donut-total{font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:700;}
+  .ex-donut-sub{font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--muted);}
+  .ex-legend{flex:1; display:flex; flex-direction:column; gap:7px; min-width:0;}
+  .ex-legend-row{display:flex; align-items:center; gap:7px; font-size:11.5px;}
+  .ex-legend-dot{width:8px;height:8px;border-radius:50%; flex-shrink:0;}
+  .ex-legend-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .ex-legend-pct{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted); flex-shrink:0;}
+
+  .ex-biggest-card{
+    background:var(--glass-bg); backdrop-filter:blur(var(--glass-blur)); -webkit-backdrop-filter:blur(var(--glass-blur)); border:1px solid var(--glass-border);
+    border-radius:16px; padding:14px; margin-bottom:24px;
+    box-shadow: inset 2px 0 0 var(--today-fill);
+  }
+  .ex-biggest-row{display:flex; align-items:center; gap:11px;}
+
+  /* ---- Interval timer ---- */
+  #view-timer{flex:1; overflow:hidden;}
+  #view-timer [hidden]{display:none!important;}
+  .it-scroll{flex:1; overflow-y:auto; padding:6px 16px 100px;}
+  .it-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+  .it-title{font-size:17px; font-weight:700;}
+  .it-ibtn{width:38px;height:38px;border-radius:13px;border:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));font-size:16px;color:var(--ink);cursor:pointer;}
+  .it-card{background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border:1px solid var(--glass-border);border-radius:20px;box-shadow:var(--glass-shadow);}
+  .it-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;}
+  .it-chip{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);font:500 12.5px 'Noto Sans Tamil',sans-serif;cursor:pointer;}
+  .it-chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+  .it-step{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin-bottom:10px;}
+  .it-lbl{font-size:14px;font-weight:600;}
+  .it-hint{font-size:11.5px;color:var(--muted);margin-top:1px;}
+  .it-ctl{display:flex;align-items:center;gap:12px;}
+  .it-sb{width:40px;height:40px;border-radius:13px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);font-size:20px;font-weight:600;line-height:1;cursor:pointer;}
+  .it-val{min-width:64px;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .it-total{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 16px;}
+  .it-total b{color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:15px;}
+  .it-primary{width:100%;padding:15px;border-radius:16px;border:none;background:var(--accent);color:var(--on-accent);font:700 16px 'Noto Sans Tamil',sans-serif;box-shadow:var(--glass-shadow);cursor:pointer;}
+  .it-ghost{padding:15px 18px;border-radius:16px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);font:600 15px 'Noto Sans Tamil',sans-serif;cursor:pointer;}
+  #it-run{--phase:var(--muted);}
+  #it-run[data-phase="work"]{--phase:var(--accent);}
+  #it-run[data-phase="rest"]{--phase:#4a8f62;}
+  #it-run[data-phase="done"]{--phase:var(--accent);}
+  .it-ringcard{padding:20px 16px 18px;text-align:center;}
+  .it-plabel{font-size:20px;font-weight:700;color:var(--phase);}
+  .it-ringwrap{position:relative;width:min(72vw,280px);aspect-ratio:1;margin:12px auto 10px;}
+  .it-ringwrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .it-ringwrap circle{fill:none;stroke-width:9;}
+  .it-rb{stroke:var(--glass-border);}
+  .it-rf{stroke:var(--phase);stroke-linecap:round;transition:stroke-dashoffset .12s linear,stroke .3s;}
+  .it-tc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  #it-time{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(50px,17vw,76px);line-height:1;font-variant-numeric:tabular-nums;}
+  #it-round{font-size:14px;color:var(--muted);margin-top:8px;}
+  .it-next{font-size:13px;color:var(--muted);}
+  .it-ctrls{display:flex;gap:10px;margin-top:14px;}
+  .it-ctrls .it-primary{flex:1;}
+  @media (prefers-reduced-motion:reduce){.it-rf{transition:none;}}
 
   nav.tabbar{
     display:flex; background:var(--glass-bg-strong); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:none; border-top:1px solid var(--glass-border); padding:10px 16px calc(10px + env(safe-area-inset-bottom));
@@ -397,6 +454,7 @@
 </style>
 </head>
 <body>
+<div id="build-version" style="position:fixed; bottom:4px; right:8px; font-size:8px; color:var(--muted); opacity:0.45; z-index:999; font-family:'JetBrains Mono',monospace; pointer-events:none;">v12</div>
 <div class="app">
   <header>
     <div class="top-row">
@@ -488,14 +546,72 @@
             <div class="ex-summary-sub">மொத்த செலவு</div>
           </div>
           <div>
-            <div class="ex-summary-num" id="ex-month-avg">ரூ0</div>
-            <div class="ex-summary-sub">நாள் சராசரி</div>
+            <div class="ex-trend" id="ex-trend">
+              <span id="ex-trend-arrow"></span>
+              <span id="ex-trend-pct">—</span>
+            </div>
+            <div class="ex-summary-sub">முந்தைய மாதத்துடன் ஒப்பிடுகையில்</div>
           </div>
         </div>
-        <div class="ex-summary-high" id="ex-month-high"></div>
-        <div class="ex-week-chart" id="ex-month-chart"></div>
-        <div id="ex-cat-breakdown"></div>
+
+        <div class="ex-donut-section">
+          <div class="ex-donut-wrap">
+            <svg viewBox="0 0 120 120" width="130" height="130">
+              <g id="ex-donut-segments" transform="rotate(-90 60 60)"></g>
+            </svg>
+            <div class="ex-donut-center">
+              <div class="ex-donut-total" id="ex-donut-total">ரூ0</div>
+              <div class="ex-donut-sub">மொத்தம்</div>
+            </div>
+          </div>
+          <div class="ex-legend" id="ex-legend"></div>
+        </div>
       </div>
+
+      <div class="ex-biggest-card" id="ex-biggest-card" style="display:none;">
+        <div class="section-label" style="margin:0 0 8px;">மிகப்பெரிய செலவு</div>
+        <div class="ex-biggest-row">
+          <div class="ex-icon" id="ex-biggest-icon">📦</div>
+          <div class="ex-info">
+            <div class="ex-title" id="ex-biggest-title">—</div>
+            <div class="ex-meta" id="ex-biggest-meta">—</div>
+          </div>
+          <div class="ex-amount" id="ex-biggest-amount">ரூ0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMER VIEW -->
+  <div class="view" id="view-timer">
+    <div class="it-scroll">
+      <section id="it-setup">
+        <div class="it-top"><div class="it-title">இடைவெளி டைமர்</div><button class="it-ibtn" id="it-snd" aria-label="ஒலி">🔔</button></div>
+        <div class="it-chips">
+          <button class="it-chip" data-w="20" data-r="10" data-n="8">டபாட்டா 20 · 10 · 8</button>
+          <button class="it-chip" data-w="40" data-r="20" data-n="10">HIIT 40 · 20 · 10</button>
+          <button class="it-chip" data-w="45" data-r="15" data-n="6">பயிற்சி 45 · 15 · 6</button>
+        </div>
+        <div class="it-card it-step"><div><div class="it-lbl">உழைப்பு</div><div class="it-hint">ஒவ்வொரு சுற்றிலும்</div></div>
+          <div class="it-ctl"><button class="it-sb" data-k="work" data-d="-1" aria-label="குறை">−</button><div class="it-val" id="it-v-work"></div><button class="it-sb" data-k="work" data-d="1" aria-label="கூட்டு">+</button></div></div>
+        <div class="it-card it-step"><div><div class="it-lbl">ஓய்வு</div><div class="it-hint">சுற்றுகளுக்கு இடையில்</div></div>
+          <div class="it-ctl"><button class="it-sb" data-k="rest" data-d="-1" aria-label="குறை">−</button><div class="it-val" id="it-v-rest"></div><button class="it-sb" data-k="rest" data-d="1" aria-label="கூட்டு">+</button></div></div>
+        <div class="it-card it-step"><div><div class="it-lbl">சுற்றுகள்</div><div class="it-hint">மொத்த எண்ணிக்கை</div></div>
+          <div class="it-ctl"><button class="it-sb" data-k="rounds" data-d="-1" aria-label="குறை">−</button><div class="it-val" id="it-v-rounds"></div><button class="it-sb" data-k="rounds" data-d="1" aria-label="கூட்டு">+</button></div></div>
+        <div class="it-total">மொத்த நேரம் <b id="it-tot"></b></div>
+        <button class="it-primary" id="it-go">தொடங்கு</button>
+      </section>
+      <section id="it-run" hidden data-phase="prep">
+        <div class="it-card it-ringcard">
+          <div class="it-plabel" id="it-plabel">தயாராகுங்கள்</div>
+          <div class="it-ringwrap">
+            <svg viewBox="0 0 200 200"><circle class="it-rb" cx="100" cy="100" r="88"/><circle class="it-rf" id="it-ring" cx="100" cy="100" r="88"/></svg>
+            <div class="it-tc"><div id="it-time">0:03</div><div id="it-round"></div></div>
+          </div>
+          <div class="it-next" id="it-next"></div>
+        </div>
+        <div class="it-ctrls"><button class="it-primary" id="it-main">இடைநிறுத்து</button><button class="it-ghost" id="it-reset">மீட்டமை</button></div>
+      </section>
     </div>
   </div>
 
@@ -514,6 +630,10 @@
     <button class="tab-btn" data-tab="expense">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18M7 15h2M3 6h18v12H3z"/></svg>
       செலவு
+    </button>
+    <button class="tab-btn" data-tab="timer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+      டைமர்
     </button>
   </nav>
 </div>
@@ -861,52 +981,112 @@ async function renderExpenseView(){
   await renderExpenseMonthSummary();
 }
 
-async function renderExpenseMonthSummary(){
-  const year = expenseDate.getFullYear(), month = expenseDate.getMonth();
+const EX_CAT_COLORS = {
+  Food:'#a8721f', Transport:'#8b5a2b', Groceries:'#5f7a3d', Bills:'#a8402a',
+  Shopping:'#b8863a', Health:'#6b4fa0', Entertainment:'#c05a7a', Other:'#7a7a7a'
+};
+
+async function getMonthResults(year, month){
   const daysInMonth = new Date(year, month+1, 0).getDate();
   const allDays = [];
   for(let d=1; d<=daysInMonth; d++) allDays.push(new Date(year, month, d));
-
-  const results = await Promise.all(allDays.map(async d=>{
+  return Promise.all(allDays.map(async d=>{
     const items = await getExpenses(d);
     const total = items.reduce((s,i)=>s+Number(i.amount),0);
     return {date:d, total, items};
   }));
+}
 
+async function renderExpenseMonthSummary(){
+  const year = expenseDate.getFullYear(), month = expenseDate.getMonth();
+  const results = await getMonthResults(year, month);
   const monthTotal = results.reduce((s,r)=>s+r.total,0);
-  const daysSoFar = results.filter(r=>r.date<=new Date()).length || 1;
-  const avg = monthTotal/daysSoFar;
-  let highest = results[0];
-  results.forEach(r=>{ if(r.total>highest.total) highest = r; });
-
   document.getElementById('ex-month-total').textContent = exFmt(monthTotal);
-  document.getElementById('ex-month-avg').textContent = exFmt(avg);
-  document.getElementById('ex-month-high').textContent = highest.total>0
-    ? `அதிக செலவு நாள்: ${highest.date.toLocaleDateString(undefined,{day:'numeric',month:'short'})} — ${exFmt(highest.total)}`
-    : 'இந்த மாதம் இன்னும் செலவுகள் இல்லை';
+  document.getElementById('ex-donut-total').textContent = exFmt(monthTotal);
 
-  const chart = document.getElementById('ex-month-chart');
-  chart.innerHTML = '';
-  const maxTotal = Math.max(...results.map(r=>r.total), 1);
-  results.forEach(r=>{
-    const pct = (r.total/maxTotal)*100;
-    const col = document.createElement('div');
-    col.className = 'ex-week-col';
-    col.title = r.date.toLocaleDateString(undefined,{day:'numeric',month:'short'}) + ': ' + exFmt(r.total);
-    col.innerHTML = `<div class="ex-week-bar" style="height:${Math.max(pct,2)}%"></div>`;
-    chart.appendChild(col);
-  });
+  const today = new Date();
+  const isCurrentMonth = (year===today.getFullYear() && month===today.getMonth());
+  const dayLimit = isCurrentMonth ? today.getDate() : results.length;
+  const prevMonthDate = new Date(year, month-1, 1);
+  const prevResults = await getMonthResults(prevMonthDate.getFullYear(), prevMonthDate.getMonth());
+  const thisPartial = results.slice(0, dayLimit).reduce((s,r)=>s+r.total,0);
+  const prevPartial = prevResults.slice(0, dayLimit).reduce((s,r)=>s+r.total,0);
+
+  const trendEl = document.getElementById('ex-trend');
+  const arrowEl = document.getElementById('ex-trend-arrow');
+  const pctEl = document.getElementById('ex-trend-pct');
+  if(prevPartial<=0){
+    trendEl.className = 'ex-trend flat';
+    arrowEl.textContent = '';
+    pctEl.textContent = '—';
+  } else {
+    const change = ((thisPartial - prevPartial) / prevPartial) * 100;
+    const up = change > 1;
+    const down = change < -1;
+    trendEl.className = 'ex-trend ' + (up ? 'up' : down ? 'down' : 'flat');
+    arrowEl.textContent = up ? '▲' : down ? '▼' : '—';
+    pctEl.textContent = Math.abs(change).toFixed(0) + '%';
+  }
 
   const catTotals = {};
   results.forEach(r=> r.items.forEach(it=>{ catTotals[it.category] = (catTotals[it.category]||0) + Number(it.amount); }));
-  const catEl = document.getElementById('ex-cat-breakdown');
-  catEl.innerHTML = '';
-  Object.entries(catTotals).sort((a,b)=>b[1]-a[1]).forEach(([cat,amt])=>{
-    const row = document.createElement('div');
-    row.className = 'ex-cat-row';
-    row.innerHTML = `<span>${EX_CATEGORIES[cat]||'📦'}</span><span class="ex-cat-name">${EX_CAT_LABELS_TA[cat]||cat}</span><span class="ex-cat-amt">${exFmt(amt)}</span>`;
-    catEl.appendChild(row);
-  });
+  const sortedCats = Object.entries(catTotals).sort((a,b)=>b[1]-a[1]);
+
+  const seg = document.getElementById('ex-donut-segments');
+  seg.innerHTML = '';
+  const R = 50, CIRC = 2*Math.PI*R;
+  const track = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  track.setAttribute('cx',60); track.setAttribute('cy',60); track.setAttribute('r',R);
+  track.setAttribute('stroke', 'rgba(120,88,48,0.12)');
+  seg.appendChild(track);
+
+  if(monthTotal>0){
+    let cumulative = 0;
+    sortedCats.forEach(([cat,amt])=>{
+      const frac = amt/monthTotal;
+      const len = frac*CIRC;
+      const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      circle.setAttribute('cx',60); circle.setAttribute('cy',60); circle.setAttribute('r',R);
+      circle.setAttribute('stroke', EX_CAT_COLORS[cat]||'#7a7a7a');
+      circle.setAttribute('stroke-dasharray', `${len} ${CIRC-len}`);
+      circle.setAttribute('stroke-dashoffset', -cumulative);
+      circle.setAttribute('stroke-linecap', sortedCats.length>1 ? 'butt' : 'round');
+      seg.appendChild(circle);
+      cumulative += len;
+    });
+  }
+
+  const legend = document.getElementById('ex-legend');
+  legend.innerHTML = '';
+  if(sortedCats.length===0){
+    legend.innerHTML = '<div class="ex-empty" style="padding:0;">இந்த மாதம் இன்னும் செலவுகள் இல்லை</div>';
+  } else {
+    sortedCats.forEach(([cat,amt])=>{
+      const pct = Math.round((amt/monthTotal)*100);
+      const row = document.createElement('div');
+      row.className = 'ex-legend-row';
+      row.innerHTML = `<span class="ex-legend-dot" style="background:${EX_CAT_COLORS[cat]||'#7a7a7a'}"></span>
+        <span class="ex-legend-name">${EX_CAT_LABELS_TA[cat]||cat}</span>
+        <span class="ex-legend-pct">${pct}%</span>`;
+      legend.appendChild(row);
+    });
+  }
+
+  let biggest = null;
+  results.forEach(r=> r.items.forEach(it=>{
+    if(!biggest || Number(it.amount) > Number(biggest.amount)) biggest = {...it, date:r.date};
+  }));
+  const bigCard = document.getElementById('ex-biggest-card');
+  if(biggest){
+    bigCard.style.display = 'block';
+    document.getElementById('ex-biggest-icon').textContent = EX_CATEGORIES[biggest.category]||'📦';
+    document.getElementById('ex-biggest-title').textContent = biggest.title;
+    document.getElementById('ex-biggest-meta').textContent =
+      biggest.date.toLocaleDateString(undefined,{day:'numeric',month:'short'}) + ' · ' + (EX_CAT_LABELS_TA[biggest.category]||biggest.category);
+    document.getElementById('ex-biggest-amount').textContent = exFmt(biggest.amount);
+  } else {
+    bigCard.style.display = 'none';
+  }
 }
 
 function openExpenseModal(item){
@@ -948,6 +1128,85 @@ document.getElementById('ex-modal-save').addEventListener('click', async ()=>{
 
 document.getElementById('prev-expense-day').addEventListener('click', ()=>{ expenseDate.setDate(expenseDate.getDate()-1); renderExpenseView(); });
 document.getElementById('next-expense-day').addEventListener('click', ()=>{ expenseDate.setDate(expenseDate.getDate()+1); renderExpenseView(); });
+
+// ============ Interval Timer ============
+(function(){
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const LIM={work:[5,3600,5],rest:[0,3600,5],rounds:[1,99,1]};
+let cfg={work:40,rest:20,rounds:8};
+try{Object.assign(cfg,JSON.parse(store.get('it-cfg')||'{}'))}catch(e){}
+for(const k in LIM){cfg[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Number(cfg[k])||LIM[k][0]))}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const C=2*Math.PI*88, ring=$('it-ring'); ring.style.strokeDasharray=C;
+function drawSetup(){
+  $('it-v-work').textContent=fmt(cfg.work);$('it-v-rest').textContent=fmt(cfg.rest);$('it-v-rounds').textContent=cfg.rounds;
+  $('it-tot').textContent=fmt(cfg.rounds*cfg.work+(cfg.rounds-1)*cfg.rest);
+  document.querySelectorAll('.it-chip').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.w===cfg.work&&+c.dataset.r===cfg.rest&&+c.dataset.n===cfg.rounds)));
+  store.set('it-cfg',JSON.stringify(cfg));
+}
+document.querySelectorAll('.it-sb').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.k,l=LIM[k];cfg[k]=Math.min(l[1],Math.max(l[0],cfg[k]+l[2]*Number(b.dataset.d)));drawSetup();
+}));
+document.querySelectorAll('.it-chip').forEach(c=>c.addEventListener('click',()=>{cfg={work:+c.dataset.w,rest:+c.dataset.r,rounds:+c.dataset.n};drawSetup()}));
+let soundOn=store.get('it-snd')!=='0';
+function drawSnd(){$('it-snd').textContent=soundOn?'🔔':'🔕'}
+$('it-snd').addEventListener('click',()=>{soundOn=!soundOn;store.set('it-snd',soundOn?'1':'0');drawSnd()});
+let ac=null;
+function audio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume()}
+function beep(f,d=.12){if(!soundOn||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.03)}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+let wl=null;
+async function lock(){try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function unlock(){try{wl&&wl.release()}catch(e){}wl=null}
+let phases=[],idx=0,endAt=0,remain=0,running=false,timer=null,lastSec=-1;
+const LBL={prep:'தயாராகுங்கள்',work:'உழைப்பு',rest:'ஓய்வு',done:'முடிந்தது'};
+function build(){
+  phases=[{t:'prep',d:3,r:0}];
+  for(let r=1;r<=cfg.rounds;r++){phases.push({t:'work',d:cfg.work,r});if(cfg.rest>0&&r<cfg.rounds)phases.push({t:'rest',d:cfg.rest,r})}
+}
+function enter(){
+  const p=phases[idx],n=phases[idx+1];lastSec=-1;
+  $('it-run').dataset.phase=p.t;$('it-plabel').textContent=LBL[p.t];
+  $('it-round').textContent=p.t==='prep'?'':'சுற்று '+p.r+' / '+cfg.rounds;
+  $('it-next').textContent=n?'அடுத்து: '+LBL[n.t]+' '+fmt(n.d):'அடுத்து: முடிவு';
+  if(p.t==='work'){beep(880,.25);buzz(150)}else if(p.t==='rest'){beep(520,.25);buzz([80,60,80])}
+}
+function draw(ms){
+  const p=phases[idx],s=Math.max(0,Math.ceil(ms/1000));
+  $('it-time').textContent=fmt(s);
+  ring.style.strokeDashoffset=C*(1-Math.min(1,Math.max(0,ms/(p.d*1000))));
+  if(running&&s>0&&s<=3&&s!==lastSec){lastSec=s;beep(660,.08)}
+}
+function tick(){
+  let rem=endAt-Date.now();
+  while(rem<=0){
+    idx++;
+    if(idx>=phases.length){finish();return}
+    endAt+=phases[idx].d*1000;enter();rem=endAt-Date.now();
+  }
+  draw(rem);
+}
+function resume(){endAt=Date.now()+remain;running=true;clearInterval(timer);timer=setInterval(tick,100);$('it-main').textContent='இடைநிறுத்து';lock()}
+function pause(){remain=endAt-Date.now();running=false;clearInterval(timer);$('it-main').textContent='தொடர்';unlock()}
+function finish(){
+  running=false;clearInterval(timer);unlock();idx=phases.length-1;
+  $('it-run').dataset.phase='done';$('it-plabel').textContent=LBL.done;$('it-time').textContent='0:00';
+  $('it-round').textContent=cfg.rounds+' சுற்றுகள் நிறைவு';$('it-next').textContent='';
+  ring.style.strokeDashoffset=0;$('it-main').textContent='மீண்டும்';
+  beep(880,.15);setTimeout(()=>beep(880,.15),220);setTimeout(()=>beep(1100,.4),440);buzz([200,100,200,100,400]);
+}
+function start(){audio();build();idx=0;remain=phases[0].d*1000;$('it-setup').hidden=true;$('it-run').hidden=false;enter();resume()}
+function reset(){running=false;clearInterval(timer);unlock();$('it-run').hidden=true;$('it-setup').hidden=false;drawSetup()}
+$('it-go').addEventListener('click',start);
+$('it-reset').addEventListener('click',reset);
+$('it-main').addEventListener('click',()=>{
+  if($('it-run').dataset.phase==='done'){start();return}
+  audio();running?pause():resume();
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running){lock();tick()}});
+drawSnd();drawSetup();
+})();
 
 // ============ Festivals & Government Holidays ============
 // Fixed-date holidays that repeat every year
@@ -1226,6 +1485,7 @@ function switchTab(tab){
   document.getElementById('view-month').classList.toggle('active', tab==='month');
   document.getElementById('view-day').classList.toggle('active', tab==='day');
   document.getElementById('view-expense').classList.toggle('active', tab==='expense');
+  document.getElementById('view-timer').classList.toggle('active', tab==='timer');
   document.getElementById('month-nav').style.display = tab==='month' ? 'flex':'none';
   document.getElementById('day-nav').style.display = tab==='day' ? 'flex':'none';
   document.getElementById('expense-nav').style.display = tab==='expense' ? 'flex':'none';
@@ -1352,8 +1612,21 @@ renderMonthGrid();
 
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed', err));
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+      reg.update();
+      document.addEventListener('visibilitychange', () => { if(!document.hidden) reg.update(); });
+      window.addEventListener('focus', () => reg.update());
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if(nw){
+          nw.addEventListener('statechange', () => {
+            if(nw.state === 'activated') window.location.reload();
+          });
+        }
+      });
+    } catch(err) { console.log('SW registration failed', err); }
   });
 }
 </script>
