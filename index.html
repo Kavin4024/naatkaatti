@@ -346,45 +346,40 @@
   }
   .ex-biggest-row{display:flex; align-items:center; gap:11px;}
 
-  /* ---- Interval timer ---- */
-  #view-timer{flex:1; overflow:hidden;}
-  #view-timer [hidden]{display:none!important;}
-  .it-scroll{flex:1; overflow-y:auto; padding:6px 16px 100px;}
-  .it-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
-  .it-title{font-size:17px; font-weight:700;}
-  .it-ibtn{width:38px;height:38px;border-radius:13px;border:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));font-size:16px;color:var(--ink);cursor:pointer;}
-  .it-card{background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border:1px solid var(--glass-border);border-radius:20px;box-shadow:var(--glass-shadow);}
-  .it-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;}
-  .it-chip{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);font:500 12.5px 'Noto Sans Tamil',sans-serif;cursor:pointer;}
-  .it-chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
-  .it-step{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin-bottom:10px;}
-  .it-lbl{font-size:14px;font-weight:600;}
-  .it-hint{font-size:11.5px;color:var(--muted);margin-top:1px;}
-  .it-ctl{display:flex;align-items:center;gap:12px;}
-  .it-sb{width:40px;height:40px;border-radius:13px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);font-size:20px;font-weight:600;line-height:1;cursor:pointer;}
-  .it-val{min-width:64px;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;}
-  .it-total{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 16px;}
-  .it-total b{color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:15px;}
-  .it-primary{width:100%;padding:15px;border-radius:16px;border:none;background:var(--accent);color:var(--on-accent);font:700 16px 'Noto Sans Tamil',sans-serif;box-shadow:var(--glass-shadow);cursor:pointer;}
-  .it-ghost{padding:15px 18px;border-radius:16px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);font:600 15px 'Noto Sans Tamil',sans-serif;cursor:pointer;}
-  #it-run{--phase:var(--muted);}
-  #it-run[data-phase="work"]{--phase:var(--accent);}
-  #it-run[data-phase="rest"]{--phase:#4a8f62;}
-  #it-run[data-phase="done"]{--phase:var(--accent);}
-  .it-ringcard{padding:20px 16px 18px;text-align:center;}
-  .it-plabel{font-size:20px;font-weight:700;color:var(--phase);}
-  .it-ringwrap{position:relative;width:min(72vw,280px);aspect-ratio:1;margin:12px auto 10px;}
-  .it-ringwrap svg{width:100%;height:100%;transform:rotate(-90deg);}
-  .it-ringwrap circle{fill:none;stroke-width:9;}
-  .it-rb{stroke:var(--glass-border);}
-  .it-rf{stroke:var(--phase);stroke-linecap:round;transition:stroke-dashoffset .12s linear,stroke .3s;}
-  .it-tc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-  #it-time{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(50px,17vw,76px);line-height:1;font-variant-numeric:tabular-nums;}
-  #it-round{font-size:14px;color:var(--muted);margin-top:8px;}
-  .it-next{font-size:13px;color:var(--muted);}
-  .it-ctrls{display:flex;gap:10px;margin-top:14px;}
-  .it-ctrls .it-primary{flex:1;}
-  @media (prefers-reduced-motion:reduce){.it-rf{transition:none;}}
+  /* ---- Data science roadmap ---- */
+  #view-roadmap{flex:1;overflow:hidden;}
+  .ds-scroll{flex:1;overflow-y:auto;padding:4px 16px 100px;}
+  .ds-card{background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border:1px solid var(--glass-border);border-radius:20px;box-shadow:var(--glass-shadow);}
+  .ds-head{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:14px;}
+  .ds-ringwrap{position:relative;width:76px;height:76px;flex:none;}
+  .ds-ringwrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .ds-ringwrap circle{fill:none;stroke-width:8;}
+  .ds-rb{stroke:var(--glass-border);}
+  #ds-ring{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .6s;}
+  .ds-rl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px 'Space Grotesk',sans-serif;}
+  .ds-phase{font-size:17px;font-weight:700;}
+  .ds-week{font-size:12.5px;color:var(--accent);font-weight:600;margin-top:2px;}
+  .ds-sub{font-size:11.5px;color:var(--muted);margin-top:3px;}
+  .ds-lab{font-size:13px;font-weight:700;color:var(--muted);margin:16px 2px 9px;}
+  .ds-today{padding:16px 18px;margin-bottom:6px;}
+  .ds-dnum{font-size:12px;font-weight:700;color:var(--accent);}
+  .ds-topic{font-size:17px;font-weight:700;margin-top:5px;line-height:1.45;}
+  .ds-msg{font-size:13px;color:var(--muted);line-height:1.6;}
+  .ds-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .ds-btn{padding:11px 16px;border-radius:13px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--ink);font:600 13px 'Noto Sans Tamil',sans-serif;cursor:pointer;}
+  .ds-btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+  .ds-wk{margin-bottom:9px;}
+  .ds-wk summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:12px 14px;font-size:13px;font-weight:600;}
+  .ds-wk summary::-webkit-details-marker{display:none;}
+  .ds-wk summary span:last-child{color:var(--muted);font-size:11.5px;flex:none;}
+  .ds-row{display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;border-top:1px solid var(--glass-border);}
+  .ds-chk{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--on-accent);}
+  .ds-row.done .ds-chk{background:var(--accent);border-color:var(--accent);}
+  .ds-row.done .ds-rt{color:var(--muted);text-decoration:line-through;}
+  .ds-row.today{background:rgba(168,114,31,.12);}
+  .ds-rn{flex:none;width:58px;font-size:10.5px;color:var(--muted);line-height:1.3;}
+  .ds-rt{flex:1;font-size:12.5px;line-height:1.4;}
+  .day-cell .ds-dot{position:absolute;top:6px;left:6px;width:5px;height:5px;border-radius:50%;background:#6b4fa0;}
 
   /* ---- Habit builder ---- */
   #view-habit{flex:1;overflow:hidden;}
@@ -479,6 +474,15 @@
   @keyframes hbFlame{from{transform:scale(1) rotate(-4deg);filter:brightness(1)}to{transform:scale(1.22) rotate(5deg);filter:brightness(1.3)}}
   @media (prefers-reduced-motion:reduce){.hb-fire,.hb-h.pop,.hb-chk.just svg{animation:none;}.hb-xp-bar i,#hb-ring-fg,.hb-bar i{transition:none;}}
 
+  .hb-reset{padding:14px 16px;margin-bottom:12px;background-image:linear-gradient(135deg,rgba(79,195,161,.16),rgba(106,168,255,.10));}
+  .hb-reset .rt{font-weight:700;font-size:14px;}
+  .hb-reset .rs{font-size:12px;color:var(--muted);margin:4px 0 10px;line-height:1.5;}
+  .hb-reset .rm{font-size:13px;font-weight:600;margin-top:10px;line-height:1.5;}
+  .hb-rbar{height:8px;border-radius:8px;background:var(--glass-border);overflow:hidden;}
+  .hb-rbar i{display:block;height:100%;background:linear-gradient(90deg,#4fc3a1,#6aa8ff);border-radius:8px;transition:width .6s;}
+  .hb-rrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:6px;}
+  .sy-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px;}
+
   nav.tabbar{
     display:flex; background:var(--glass-bg-strong); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:none; border-top:1px solid var(--glass-border); padding:10px 16px calc(10px + env(safe-area-inset-bottom));
     box-shadow: 0 -6px 20px rgba(0,0,0,0.12);
@@ -547,7 +551,7 @@
 </style>
 </head>
 <body>
-<div id="build-version" style="position:fixed; bottom:4px; right:8px; font-size:8px; color:var(--muted); opacity:0.45; z-index:999; font-family:'JetBrains Mono',monospace; pointer-events:none;">v13</div>
+<div id="build-version" style="position:fixed; bottom:4px; right:8px; font-size:8px; color:var(--muted); opacity:0.45; z-index:999; font-family:'JetBrains Mono',monospace; pointer-events:none;">v16</div>
 <div class="app">
   <header>
     <div class="top-row">
@@ -555,10 +559,11 @@
         <div class="eyebrow" id="header-eyebrow">தமிழ் நாட்காட்டி</div>
         <h1>நாட்காட்டி</h1>
       </div>
-      <div style="display:flex; align-items:center; gap:8px;">
+      <div style="display:flex; align-items:center; gap:6px;">
         <button id="theme-toggle" class="bell-btn" aria-label="Theme" title="தோற்றம் மாற்று">
           <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"></svg>
         </button>
+        <button id="sync-btn" class="bell-btn" aria-label="ஒத்திசைவு" title="ஒத்திசைவு">☁️</button>
         <button id="notif-bell" class="bell-btn" aria-label="Notifications" title="நினைவூட்டல்களை இயக்கு">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
@@ -602,6 +607,7 @@
     </div>
 
 
+    <div id="dv-ds"></div>
     <div class="section-label">Free / Busy · 6 AM – 11 PM</div>
     <div class="freebusy">
       <div class="fb-track" id="fb-track"></div>
@@ -675,36 +681,17 @@
     </div>
   </div>
 
-  <!-- TIMER VIEW -->
-  <div class="view" id="view-timer">
-    <div class="it-scroll">
-      <section id="it-setup">
-        <div class="it-top"><div class="it-title">இடைவெளி டைமர்</div><button class="it-ibtn" id="it-snd" aria-label="ஒலி">🔔</button></div>
-        <div class="it-chips">
-          <button class="it-chip" data-w="20" data-r="10" data-n="8">டபாட்டா 20 · 10 · 8</button>
-          <button class="it-chip" data-w="40" data-r="20" data-n="10">HIIT 40 · 20 · 10</button>
-          <button class="it-chip" data-w="45" data-r="15" data-n="6">பயிற்சி 45 · 15 · 6</button>
-        </div>
-        <div class="it-card it-step"><div><div class="it-lbl">உழைப்பு</div><div class="it-hint">ஒவ்வொரு சுற்றிலும்</div></div>
-          <div class="it-ctl"><button class="it-sb" data-k="work" data-d="-1" aria-label="குறை">−</button><div class="it-val" id="it-v-work"></div><button class="it-sb" data-k="work" data-d="1" aria-label="கூட்டு">+</button></div></div>
-        <div class="it-card it-step"><div><div class="it-lbl">ஓய்வு</div><div class="it-hint">சுற்றுகளுக்கு இடையில்</div></div>
-          <div class="it-ctl"><button class="it-sb" data-k="rest" data-d="-1" aria-label="குறை">−</button><div class="it-val" id="it-v-rest"></div><button class="it-sb" data-k="rest" data-d="1" aria-label="கூட்டு">+</button></div></div>
-        <div class="it-card it-step"><div><div class="it-lbl">சுற்றுகள்</div><div class="it-hint">மொத்த எண்ணிக்கை</div></div>
-          <div class="it-ctl"><button class="it-sb" data-k="rounds" data-d="-1" aria-label="குறை">−</button><div class="it-val" id="it-v-rounds"></div><button class="it-sb" data-k="rounds" data-d="1" aria-label="கூட்டு">+</button></div></div>
-        <div class="it-total">மொத்த நேரம் <b id="it-tot"></b></div>
-        <button class="it-primary" id="it-go">தொடங்கு</button>
-      </section>
-      <section id="it-run" hidden data-phase="prep">
-        <div class="it-card it-ringcard">
-          <div class="it-plabel" id="it-plabel">தயாராகுங்கள்</div>
-          <div class="it-ringwrap">
-            <svg viewBox="0 0 200 200"><circle class="it-rb" cx="100" cy="100" r="88"/><circle class="it-rf" id="it-ring" cx="100" cy="100" r="88"/></svg>
-            <div class="it-tc"><div id="it-time">0:03</div><div id="it-round"></div></div>
-          </div>
-          <div class="it-next" id="it-next"></div>
-        </div>
-        <div class="it-ctrls"><button class="it-primary" id="it-main">இடைநிறுத்து</button><button class="it-ghost" id="it-reset">மீட்டமை</button></div>
-      </section>
+  <!-- ROADMAP VIEW -->
+  <div class="view" id="view-roadmap">
+    <div class="ds-scroll">
+      <div class="ds-card ds-head">
+        <div class="ds-ringwrap"><svg viewBox="0 0 80 80"><circle class="ds-rb" cx="40" cy="40" r="34"/><circle id="ds-ring" cx="40" cy="40" r="34"/></svg><div class="ds-rl" id="ds-rl">0/120</div></div>
+        <div><div class="ds-phase" id="ds-phase">Data Science பாதை</div><div class="ds-week" id="ds-wk">120 நாள் · வாரம் 5 நாள்</div><div class="ds-sub">திங்கள் – வெள்ளி கற்றல், வார இறுதி ஓய்வு</div></div>
+      </div>
+      <div class="ds-lab">இன்றைய தலைப்பு</div>
+      <div class="ds-card ds-today" id="ds-today"></div>
+      <div class="ds-lab">முழு பாதை · 24 வாரங்கள்</div>
+      <div id="ds-weeks"></div>
     </div>
   </div>
 
@@ -716,6 +703,7 @@
           <div class="hb-xp"><div class="hb-xp-bar"><i id="hb-xpbar" style="width:0%"></i></div><div class="hb-xp-t" id="hb-xpt"></div></div></div>
         <div class="hb-msg" id="hb-msg"></div>
       </div>
+      <div id="hb-reset"></div>
       <div class="hb-card hb-ringrow">
         <div class="hb-ringwrap">
           <svg viewBox="0 0 120 120"><defs><linearGradient id="hbgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#e3b45c"/></linearGradient></defs>
@@ -758,15 +746,35 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18M7 15h2M3 6h18v12H3z"/></svg>
       செலவு
     </button>
-    <button class="tab-btn" data-tab="timer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
-      டைமர்
+    <button class="tab-btn" data-tab="roadmap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      பாதை
     </button>
     <button class="tab-btn" data-tab="habit">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>
       பழக்கம்
     </button>
   </nav>
+</div>
+
+<!-- Sync Modal -->
+<div class="modal-overlay" id="sy-overlay">
+  <div class="modal" style="max-height:92vh;overflow-y:auto;">
+    <h2>மேகக்கணி ஒத்திசைவு</h2>
+    <div class="sy-note" id="sy-state"></div>
+    <div id="sy-setup">
+      <div class="sy-note">உங்கள் தரவு கடவுச்சொல்லால் குறியாக்கம் செய்யப்பட்டு உங்கள் GitHub கணக்கில் ரகசிய gist ஆக சேமிக்கப்படும்.<br>1) github.com/settings/tokens/new திறந்து "gist" மட்டும் தேர்ந்தெடுத்து உருவாக்கு.<br>2) டோக்கனை கீழே ஒட்டு.<br>3) எல்லா சாதனங்களிலும் ஒரே கடவுச்சொல் பயன்படுத்து. மறந்தால் தரவை மீட்க முடியாது.</div>
+      <div class="field"><label>GitHub டோக்கன்</label><input type="password" id="sy-token" autocomplete="off" placeholder="ghp_..."></div>
+      <div class="field"><label>குறியாக்க கடவுச்சொல்</label><input type="password" id="sy-pass" autocomplete="off"></div>
+    </div>
+    <div id="sy-conn" style="display:none;"><div class="sy-note">இணைக்கப்பட்டுள்ளது. மாற்றங்கள் தானாக ஒத்திசைக்கப்படும். இன்னொரு சாதனத்தில் அதே டோக்கன் மற்றும் கடவுச்சொல்லை உள்ளிடு.</div></div>
+    <div class="sy-note" id="sy-err" style="color:var(--danger);"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="sy-close">மூடு</button>
+      <button class="btn btn-secondary" id="sy-disc" style="display:none;color:var(--danger);">துண்டி</button>
+      <button class="btn btn-primary" id="sy-go">இணை</button>
+    </div>
+  </div>
 </div>
 
 <!-- Habit Modal -->
@@ -1281,83 +1289,111 @@ document.getElementById('ex-modal-save').addEventListener('click', async ()=>{
 document.getElementById('prev-expense-day').addEventListener('click', ()=>{ expenseDate.setDate(expenseDate.getDate()-1); renderExpenseView(); });
 document.getElementById('next-expense-day').addEventListener('click', ()=>{ expenseDate.setDate(expenseDate.getDate()+1); renderExpenseView(); });
 
-// ============ Interval Timer ============
+// ============ Data Science Roadmap (120 learning days) ============
 (function(){
 const $=id=>document.getElementById(id);
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const LIM={work:[5,3600,5],rest:[0,3600,5],rounds:[1,99,1]};
-let cfg={work:40,rest:20,rounds:8};
-try{Object.assign(cfg,JSON.parse(store.get('it-cfg')||'{}'))}catch(e){}
-for(const k in LIM){cfg[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Number(cfg[k])||LIM[k][0]))}
-const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-const C=2*Math.PI*88, ring=$('it-ring'); ring.style.strokeDasharray=C;
-function drawSetup(){
-  $('it-v-work').textContent=fmt(cfg.work);$('it-v-rest').textContent=fmt(cfg.rest);$('it-v-rounds').textContent=cfg.rounds;
-  $('it-tot').textContent=fmt(cfg.rounds*cfg.work+(cfg.rounds-1)*cfg.rest);
-  document.querySelectorAll('.it-chip').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.w===cfg.work&&+c.dataset.r===cfg.rest&&+c.dataset.n===cfg.rounds)));
-  store.set('it-cfg',JSON.stringify(cfg));
-}
-document.querySelectorAll('.it-sb').forEach(b=>b.addEventListener('click',()=>{
-  const k=b.dataset.k,l=LIM[k];cfg[k]=Math.min(l[1],Math.max(l[0],cfg[k]+l[2]*Number(b.dataset.d)));drawSetup();
-}));
-document.querySelectorAll('.it-chip').forEach(c=>c.addEventListener('click',()=>{cfg={work:+c.dataset.w,rest:+c.dataset.r,rounds:+c.dataset.n};drawSetup()}));
-let soundOn=store.get('it-snd')!=='0';
-function drawSnd(){$('it-snd').textContent=soundOn?'🔔':'🔕'}
-$('it-snd').addEventListener('click',()=>{soundOn=!soundOn;store.set('it-snd',soundOn?'1':'0');drawSnd()});
-let ac=null;
-function audio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume()}
-function beep(f,d=.12){if(!soundOn||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.03)}
-const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-let wl=null;
-async function lock(){try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}}
-function unlock(){try{wl&&wl.release()}catch(e){}wl=null}
-let phases=[],idx=0,endAt=0,remain=0,running=false,timer=null,lastSec=-1;
-const LBL={prep:'தயாராகுங்கள்',work:'உழைப்பு',rest:'ஓய்வு',done:'முடிந்தது'};
+const P=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate());
+const pd=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const ad=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const ld=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const PH=['அடிப்படை','கணிதம் & SQL','பகுப்பாய்வு','மெஷின் லேர்னிங்','டீப் லேர்னிங் & GenAI','டிப்ளாய் & வேலை'];
+const W=[
+['Python Basics',0,'Setup: Python, VS Code, Jupyter','Variables, types, operators','Conditions and loops','Functions and modules','Mini project: expense calculator'],
+['Python for Data',0,'Lists, tuples, sets','Dictionaries and comprehensions','Files, JSON, CSV','Errors and OOP basics','Project: text analyzer'],
+['NumPy and Pandas I',0,'NumPy arrays','Vectorization, broadcasting','Pandas Series and DataFrame','Select, filter, sort','Project: clean a messy CSV'],
+['Pandas Deep Dive',0,'Missing data and dtypes','GroupBy and aggregation','Merge, join, concat','Dates and time series','Project: sales analysis report'],
+['Statistics',1,'Mean, median, variance','Probability basics','Distributions','Sampling and CLT','Practice: statistics in Python'],
+['Inference',1,'Confidence intervals','Hypothesis testing','t-test and chi-square','A/B testing','Project: A/B test analysis'],
+['SQL Essentials',1,'SELECT, WHERE, ORDER BY','Aggregates and GROUP BY','JOINs','Subqueries and CTEs','Practice: 15 SQL problems'],
+['Advanced SQL',1,'Window functions','Date and string functions','Query optimization basics','SQL with Python (sqlite, pandas)','Project: SQL business questions'],
+['EDA',2,'EDA workflow','Univariate analysis','Bivariate and correlation','Outliers and missing values','Project: EDA on a real dataset'],
+['Visualization',2,'Matplotlib basics','Seaborn plots','Plotly interactive charts','Visual storytelling','Project: visual report'],
+['BI Dashboards',2,'Power BI or Tableau intro','Data modeling in BI','DAX or calculated fields','Build a dashboard','Project: KPI dashboard'],
+['Data Collection',2,'Web scraping basics','APIs and JSON','Data cleaning pipelines','Feature creation','Project: build your own dataset'],
+['ML Basics',3,'ML workflow and types','Train-test split, overfitting','Linear regression','Regression metrics','Project: price prediction'],
+['Classification',3,'Logistic regression','Confusion matrix, precision, recall','Decision trees','KNN and Naive Bayes','Project: churn prediction'],
+['Better Models',3,'Random forest','Gradient boosting (XGBoost)','Cross-validation','Hyperparameter tuning','Project: model comparison'],
+['Feature Engineering',3,'Encoding categorical data','Scaling and pipelines','Imbalanced data','Feature selection','Project: end-to-end pipeline'],
+['Unsupervised Learning',3,'K-means clustering','Hierarchical clustering','PCA','Anomaly detection','Project: customer segmentation'],
+['Model Quality',3,'Bias vs variance','Explainability with SHAP','Time series forecasting','Recommender basics','Project: demand forecasting'],
+['Deep Learning',4,'Neural network basics','Loss, optimizers, training','First model in Keras or PyTorch','CNN for images','Project: image classifier'],
+['NLP',4,'Text preprocessing','TF-IDF and embeddings','Sentiment analysis','Transformers overview','Project: text classifier'],
+['GenAI for Data',4,'LLM basics and prompting','LLM APIs and structured output','Embeddings and vector search','RAG app basics','Project: Q&A over your documents'],
+['Engineering',5,'Git and GitHub','Clean code, virtual environments','Streamlit app','Deploy a model online','Project: deployed ML app'],
+['Capstone',5,'Choose a real problem','Data collection and EDA','Modeling and evaluation','App and README','Case-study write-up'],
+['Job Ready',5,'Resume and LinkedIn','SQL and Python interview drills','Statistics and ML questions','Case study and mock interview','Apply, network, plan next steps']
+];
+const DAYS=[];W.forEach((w,i)=>{for(let j=0;j<5;j++)DAYS.push({n:DAYS.length+1,w:i+1,p:w[1],wt:w[0],t:w[2+j]})});
+let start=ld('ds-start',null),doneSet=new Set(ld('ds-done',[])),dates=[],map={};
+const wk=d=>d.getDay()===0||d.getDay()===6;
 function build(){
-  phases=[{t:'prep',d:3,r:0}];
-  for(let r=1;r<=cfg.rounds;r++){phases.push({t:'work',d:cfg.work,r});if(cfg.rest>0&&r<cfg.rounds)phases.push({t:'rest',d:cfg.rest,r})}
+  dates=[];map={};if(!start)return;
+  let d=pd(start);while(wk(d))d=ad(d,1);
+  for(let i=0;i<120;i++){dates.push(d);map[dk(d)]=i+1;d=ad(d,1);while(wk(d))d=ad(d,1)}
 }
-function enter(){
-  const p=phases[idx],n=phases[idx+1];lastSec=-1;
-  $('it-run').dataset.phase=p.t;$('it-plabel').textContent=LBL[p.t];
-  $('it-round').textContent=p.t==='prep'?'':'சுற்று '+p.r+' / '+cfg.rounds;
-  $('it-next').textContent=n?'அடுத்து: '+LBL[n.t]+' '+fmt(n.d):'அடுத்து: முடிவு';
-  if(p.t==='work'){beep(880,.25);buzz(150)}else if(p.t==='rest'){beep(520,.25);buzz([80,60,80])}
+build();
+const fmtD=d=>d.getDate()+'/'+(d.getMonth()+1);
+function info(date){const n=map[dk(date)];return n?{n,t:DAYS[n-1].t,done:doneSet.has(n)}:null}
+function refreshOthers(){
+  try{if(typeof activeTab!=='undefined'){if(activeTab==='day')renderDayView();if(activeTab==='month')renderMonthGrid()}}catch(e){}
 }
-function draw(ms){
-  const p=phases[idx],s=Math.max(0,Math.ceil(ms/1000));
-  $('it-time').textContent=fmt(s);
-  ring.style.strokeDashoffset=C*(1-Math.min(1,Math.max(0,ms/(p.d*1000))));
-  if(running&&s>0&&s<=3&&s!==lastSec){lastSec=s;beep(660,.08)}
+function toggle(n){
+  if(doneSet.has(n))doneSet.delete(n);else doneSet.add(n);
+  sv('ds-done',Array.from(doneSet));render();refreshOthers();
 }
-function tick(){
-  let rem=endAt-Date.now();
-  while(rem<=0){
-    idx++;
-    if(idx>=phases.length){finish();return}
-    endAt+=phases[idx].d*1000;enter();rem=endAt-Date.now();
+function render(){
+  const C=2*Math.PI*34,dn=doneSet.size,tk=dk(today());
+  $('ds-ring').style.strokeDasharray=C;$('ds-ring').style.strokeDashoffset=C*(1-dn/120);
+  $('ds-rl').textContent=dn+'/120';
+  const cn=start?map[tk]:0,box=$('ds-today');
+  if(cn){$('ds-phase').textContent=PH[DAYS[cn-1].p];$('ds-wk').textContent='வாரம் '+DAYS[cn-1].w+' · '+DAYS[cn-1].wt}
+  else{$('ds-phase').textContent='Data Science பாதை';$('ds-wk').textContent='120 நாள் · வாரம் 5 நாள்'}
+  if(!start){
+    box.innerHTML='<div class="ds-msg">திங்கள் முதல் வெள்ளி வரை தினமும் ஒரு தலைப்பு. 24 வாரங்களில் 120 நாள் கற்றல். எப்போது தொடங்க வேண்டும்?</div><div class="ds-btns"><button class="ds-btn pri" data-ds="mon">அடுத்த திங்கள்</button><button class="ds-btn" data-ds="today">இன்றே</button></div>';
+  }else if(cn){
+    const d=doneSet.has(cn);
+    box.innerHTML='<div class="ds-dnum">Day '+cn+' / 120 · '+PH[DAYS[cn-1].p]+'</div><div class="ds-topic">'+DAYS[cn-1].t+'</div><div class="ds-btns"><button class="ds-btn pri" data-ds="t" data-n="'+cn+'">'+(d?'முடிந்தது ✓ (நீக்க தட்டு)':'இன்று முடிந்தது ✓')+'</button><button class="ds-btn" data-ds="reset">தேதி மாற்று</button></div>';
+  }else{
+    let msg;
+    if(today()<dates[0])msg='தொடக்கம்: '+fmtD(dates[0])+' (Day 1: '+DAYS[0].t+')';
+    else if(today()>dates[119])msg='🎉 120 நாள் பாதை முடிந்தது! நீ வேலைக்குத் தயார்.';
+    else{const nx=dates.findIndex(x=>x>today());msg='இன்று ஓய்வு நாள் 😌 அடுத்து: Day '+(nx+1)+' · '+DAYS[nx].t+' ('+fmtD(dates[nx])+')'}
+    box.innerHTML='<div class="ds-msg">'+msg+'</div><div class="ds-btns"><button class="ds-btn" data-ds="reset">தேதி மாற்று</button></div>';
   }
-  draw(rem);
+  const L=$('ds-weeks');L.innerHTML='';
+  W.forEach((w,i)=>{
+    const days=DAYS.slice(i*5,i*5+5),dc=days.filter(x=>doneSet.has(x.n)).length;
+    const el=document.createElement('details');el.className='ds-card ds-wk';
+    if(days.some(x=>x.n===cn)||(!cn&&i===0))el.open=true;
+    el.innerHTML='<summary><span>வாரம் '+(i+1)+' · '+w[0]+'</span><span>'+dc+'/5</span></summary>'
+      +days.map(x=>'<div class="ds-row'+(doneSet.has(x.n)?' done':'')+(x.n===cn?' today':'')+'" data-n="'+x.n+'"><div class="ds-chk">'+(doneSet.has(x.n)?'✓':'')+'</div><div class="ds-rn">Day '+x.n+(start?'<br>'+fmtD(dates[x.n-1]):'')+'</div><div class="ds-rt">'+x.t+'</div></div>').join('');
+    L.appendChild(el);
+  });
 }
-function resume(){endAt=Date.now()+remain;running=true;clearInterval(timer);timer=setInterval(tick,100);$('it-main').textContent='இடைநிறுத்து';lock()}
-function pause(){remain=endAt-Date.now();running=false;clearInterval(timer);$('it-main').textContent='தொடர்';unlock()}
-function finish(){
-  running=false;clearInterval(timer);unlock();idx=phases.length-1;
-  $('it-run').dataset.phase='done';$('it-plabel').textContent=LBL.done;$('it-time').textContent='0:00';
-  $('it-round').textContent=cfg.rounds+' சுற்றுகள் நிறைவு';$('it-next').textContent='';
-  ring.style.strokeDashoffset=0;$('it-main').textContent='மீண்டும்';
-  beep(880,.15);setTimeout(()=>beep(880,.15),220);setTimeout(()=>beep(1100,.4),440);buzz([200,100,200,100,400]);
-}
-function start(){audio();build();idx=0;remain=phases[0].d*1000;$('it-setup').hidden=true;$('it-run').hidden=false;enter();resume()}
-function reset(){running=false;clearInterval(timer);unlock();$('it-run').hidden=true;$('it-setup').hidden=false;drawSetup()}
-$('it-go').addEventListener('click',start);
-$('it-reset').addEventListener('click',reset);
-$('it-main').addEventListener('click',()=>{
-  if($('it-run').dataset.phase==='done'){start();return}
-  audio();running?pause():resume();
+$('view-roadmap').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ds]'),r=e.target.closest('.ds-row');
+  if(b){
+    const a=b.dataset.ds;
+    if(a==='t'){toggle(+b.dataset.n);return}
+    if(a==='reset'&&!confirm('தொடக்க தேதியை மாற்றவா? (முடித்த நாட்கள் பாதுகாக்கப்படும்)'))return;
+    if(a==='reset'){start=null;sv('ds-start',null);build();render();refreshOthers();return}
+    let d=today();
+    if(a==='mon'){do{d=ad(d,1)}while(d.getDay()!==1)}
+    start=dk(d);sv('ds-start',start);build();render();refreshOthers();
+  }else if(r)toggle(+r.dataset.n);
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running){lock();tick()}});
-drawSnd();drawSetup();
+function dsDay(date){
+  const el=$('dv-ds'),i=info(date);
+  if(!i){el.innerHTML='';return}
+  el.innerHTML='<div class="section-label">Data Science பாதை</div><div class="ds-card ds-today" style="margin:0 16px 18px;"><div class="ds-dnum">Day '+i.n+' / 120 · '+PH[DAYS[i.n-1].p]+'</div><div class="ds-topic" style="font-size:15px;">'+i.t+'</div><div class="ds-btns"><button class="ds-btn pri" id="dv-ds-btn">'+(i.done?'முடிந்தது ✓ (நீக்க தட்டு)':'முடிந்தது ✓')+'</button></div></div>';
+  $('dv-ds-btn').onclick=()=>toggle(i.n);
+}
+window.dsInfo=info;window.dsDay=dsDay;window.dsRender=render;
+window.dsReload=()=>{start=ld('ds-start',null);doneSet=new Set(ld('ds-done',[]));build();render()};
+render();
 })();
 
 // ============ Habit Builder ============
@@ -1374,7 +1410,7 @@ const ld=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}ca
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const DW=['ஞா','தி','செ','பு','வி','வெ','ச'], DWL=['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];
 const COLS=['#ff7a45','#e3b45c','#4fc3a1','#6aa8ff','#c77dff','#ff6b8b'];
-let habits=ld('hb-habits',null), log=ld('hb-log',{}), calMode='week', calOff=0, editing=null, selCol=COLS[0], selDays=[];
+let habits=ld('hb-habits',null), log=ld('hb-log',{}), reset=ld('hb-reset',null), calMode='week', calOff=0, editing=null, selCol=COLS[0], selDays=[];
 if(!habits){
   const c=dk(today());
   habits=[
@@ -1416,13 +1452,15 @@ function totals(){
     const d=pd(k),req=habits.filter(h=>isReq(h,d));
     if(req.length&&req.every(h=>done(h,k)))perfect++;
   });
+  let rdone=0;
+  if(reset){const s0=reset.start,e0=dk(ad(pd(s0),65));Object.keys(log).forEach(k=>{if(k>=s0&&k<=e0&&log[k].some(id=>habits.some(h=>h.id===id)))rdone++})}
   const xp=comps*10+perfect*25;
-  return {comps,perfect,xp,lvl:Math.floor(xp/150)+1,into:xp%150};
+  return {comps,perfect,xp,lvl:Math.floor(xp/150)+1,into:xp%150,rdone,rs:!!reset};
 }
 const BADGES=[
   ['first','🌱','முதல் அடி',t=>t.comps>=1],['s3','🔥','3 நாள் தீ',(t,b)=>b>=3],['s7','⚡','7 நாள் வேகம்',(t,b)=>b>=7],
   ['s14','💎','14 நாள் உறுதி',(t,b)=>b>=14],['s30','👑','30 நாள் சாம்பியன்',(t,b)=>b>=30],['perf','🎯','சரியான நாள்',t=>t.perfect>=1],
-  ['c50','💪','50 நிறைவுகள்',t=>t.comps>=50],['p7','🏆','7 சரியான நாட்கள்',t=>t.perfect>=7],['c200','🚀','200 நிறைவுகள்',t=>t.comps>=200]
+  ['c50','💪','50 நிறைவுகள்',t=>t.comps>=50],['p7','🏆','7 சரியான நாட்கள்',t=>t.perfect>=7],['c200','🚀','200 நிறைவுகள்',t=>t.comps>=200],['rs','🌱','ரீசெட் தொடக்கம்',t=>t.rs],['r21','🌿','21 நாள் மாற்றம்',t=>t.rdone>=21],['r66','🏅','66 நாள் ரீசெட்',t=>t.rdone>=66]
 ];
 function toast(m){const e=$('hb-toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3200)}
 function confetti(n){
@@ -1476,8 +1514,37 @@ function render(pop){
      +'<button class="hb-edit" data-edit="'+h.id+'" aria-label="திருத்து">⋯</button>'
      +'<button class="hb-chk'+(dd?' on':'')+(pop===h.id&&dd?' just':'')+'" data-chk="'+h.id+'"'+(dueT?'':' disabled')+' aria-label="முடிந்தது"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></div>';
   }).join(''):'<div class="hb-sub" style="text-align:center;padding:18px;">பழக்கங்கள் இல்லை</div>';
-  renderCal();renderStats(sts,tt);renderBadges();
+  renderReset();renderCal();renderStats(sts,tt);renderBadges();
 }
+const PH=[
+  ['🌱 உருவாக்கம்',['இன்று ஒரு பழக்கத்தை மட்டும் முழுமையாக முடி.','தூங்கும் முன் நாளைய திட்டத்தை 2 நிமிடம் எழுது.','காலையில் ஒரு டம்ளர் தண்ணீர் குடி.','10 நிமிடம் போன் இல்லாமல் நட.','இன்றைய வெற்றியை ஒரு வரியில் எழுது.']],
+  ['💪 வலுப்படுத்து',['கடினமான நாளிலும் குறைந்தது ஒரு படி செய்.','உன் பழக்கத்தை ஒரு நண்பருடன் பகிர்.','இன்று ஒரு தடையைக் கண்டுபிடித்து நீக்கு.','நேற்றை விட 1% அதிகம் செய்.','இன்று உனக்கு ஒரு சிறிய பரிசு கொடு.']],
+  ['🔒 நிலைநிறுத்து',['நீ யார் என்பதை உன் பழக்கங்கள் தீர்மானிக்கின்றன — இன்று நிரூபி.','கடந்த 30 நாள் முன்னேற்றத்தைத் திரும்பிப் பார்.','ஒரு புதிய சவாலைச் சேர்.','இந்தப் பழக்கங்கள் ஒரு வருடம் தொடர்ந்தால்? கற்பனை செய்.','உன் வழியை இன்று ஒருவருக்கு சொல்லிக்கொடு.']]
+];
+function renderReset(){
+  const el=$('hb-reset');
+  if(!reset){
+    el.innerHTML='<div class="hb-card hb-reset"><div class="rt">🌱 66 நாள் வாழ்க்கை ரீசெட்</div><div class="rs">ஒரு புதிய பழக்கம் நிலைக்க சுமார் 66 நாட்கள் ஆகும். இன்றே தொடங்கு. ஒரு நாள் தவறினால் முதலில் இருந்து தொடங்க வேண்டாம் — நாட்கள் தொடரும்.</div><button class="hb-pill on" data-rs="start">66 நாள் தொடங்கு</button></div>';
+    return;
+  }
+  const n=Math.round((today()-pd(reset.start))/864e5)+1,tk=dk(today());let perf=0;
+  for(let i=0;i<Math.min(n,66);i++){const d=ad(pd(reset.start),i),k=dk(d);if(k>tk)break;const rq=habits.filter(x=>isReq(x,d));if(rq.length&&rq.every(x=>done(x,k)))perf++}
+  if(n>66){
+    if(!reset.cel){reset.cel=1;sv('hb-reset',reset);confetti(170);toast('🏅 66 நாள் ரீசெட் நிறைவு! வாழ்த்துகள்!')}
+    el.innerHTML='<div class="hb-card hb-reset"><div class="rt">🏅 66 நாள் ரீசெட் முடிந்தது!</div><div class="rs">சரியான நாட்கள்: <b>'+perf+'</b> / 66. பழக்கங்கள் இப்போது உன் வாழ்க்கையின் பகுதி.</div><button class="hb-pill" data-rs="restart">புதிய 66 நாள்</button></div>';
+    return;
+  }
+  const p=n<=21?0:n<=44?1:2;
+  el.innerHTML='<div class="hb-card hb-reset"><div class="rt">நாள் '+n+' / 66 · '+PH[p][0]+'</div><div class="hb-rbar" style="margin-top:10px;"><i style="width:'+(n/66*100)+'%"></i></div>'
+    +'<div class="hb-rrow"><span>✅ சரியான நாட்கள்: '+perf+'</span><span>மீதம் '+(66-n)+' நாள்</span></div>'
+    +'<div class="rm">🎯 இன்றைய பணி: '+PH[p][1][(n-1)%5]+'</div>'
+    +'<div style="margin-top:10px;"><button class="hb-pill" data-rs="restart">மீண்டும் தொடங்கு</button></div></div>';
+}
+$('hb-reset').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rs]');if(!b)return;
+  if(b.dataset.rs==='restart'&&!confirm('புதிதாக 66 நாள் தொடங்கவா? (பழைய பதிவுகள் பாதுகாக்கப்படும்)'))return;
+  reset={start:dk(today())};sv('hb-reset',reset);render();checkBadges();
+});
 function renderCal(){
   const t=today(),tk=dk(t);let cells=[],title='';
   const info=d=>{const k=dk(d),req=habits.filter(h=>isReq(h,d)),dn=(log[k]||[]).filter(id=>habits.some(h=>h.id===id)).length;
@@ -1592,7 +1659,130 @@ function tickDay(){const k=dk(today());if(k!==lastDay){lastDay=k;calOff=0;render
 setInterval(tickDay,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickDay()});
 window.hbRender=render;
+window.hbReload=()=>{habits=ld('hb-habits',habits)||habits;log=ld('hb-log',{});reset=ld('hb-reset',null);render()};
 checkBadges(true);render();remind();
+})();
+
+// ============ Cloud Sync (encrypted GitHub gist) ============
+(function(){
+const $=id=>document.getElementById(id);
+const LS=()=>localStorage;
+const orig=Storage.prototype.setItem;
+const isSK=k=>/^(event:|expense:)/.test(k)||k==='hb-habits'||k==='hb-log'||k==='hb-reset'||k==='ds-start'||k==='ds-done';
+const rd=(k,f)=>{try{const v=LS().getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const wr=(k,v)=>orig.call(LS(),k,v);
+let ts=rd('sync-ts',{}),cfg=rd('sync-cfg',null),busy=false,timer=null,lastRun=0,cur='none';
+Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===LS()&&isSK(k)){ts[k]=Date.now();wr('sync-ts',JSON.stringify(ts));sched(4000)}};
+function sched(ms){if(!cfg)return;clearTimeout(timer);timer=setTimeout(sync,ms)}
+const ST={none:['☁️','ஒத்திசைவு இல்லை'],busy:['🔄','ஒத்திசைக்கிறது…'],ok:['✅','ஒத்திசைந்தது'],off:['📴','ஆஃப்லைன்'],net:['⚠️','இணைய பிழை — பிறகு முயற்சிக்கும்'],token:['🔑','டோக்கன் தவறு'],pass:['🔐','கடவுச்சொல் தவறு'],gist:['⚠️','ஒத்திசைவு கோப்பு காணவில்லை']};
+function status(s){cur=s;$('sync-btn').textContent=ST[s][0];$('sync-btn').title=ST[s][1];$('sy-state').textContent=ST[s][1]+(cfg&&cfg.last&&s==='ok'?' · '+new Date(cfg.last).toLocaleString():'')}
+const b64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)};
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function key(salt){
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(cfg.pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function enc(o){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(salt),new TextEncoder().encode(JSON.stringify(o)));
+  return JSON.stringify({v:1,s:b64(salt),i:b64(iv),c:b64(c)});
+}
+async function dec(o){
+  try{const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(o.i)},await key(unb(o.s)),unb(o.c));return JSON.parse(new TextDecoder().decode(p))}
+  catch(e){throw new Error('pass')}
+}
+function union(a,b){
+  try{
+    const x=JSON.parse(a),y=JSON.parse(b);
+    if(Array.isArray(x)&&Array.isArray(y)){const ids=new Set(x.map(i=>i&&i.id));return JSON.stringify(x.concat(y.filter(i=>!(i&&ids.has(i.id)))))}
+    if(x&&y&&typeof x==='object'&&!Array.isArray(x)){const o=Object.assign({},y);for(const k in x)o[k]=Array.isArray(x[k])&&Array.isArray(o[k])?Array.from(new Set(x[k].concat(o[k]))):x[k];return JSON.stringify(o)}
+  }catch(e){}
+  return a;
+}
+function merge(L,R){
+  const out={data:{},ts:{},apply:[],push:false};
+  new Set(Object.keys(L.data).concat(Object.keys(R.data))).forEach(k=>{
+    const lv=L.data[k],rv=R.data[k],lt=L.ts[k]||0,rt=R.ts[k]||0;let v,t;
+    if(lv===undefined){v=rv;t=rt}
+    else if(rv===undefined||lv===rv){v=lv;t=Math.max(lt,rt)}
+    else if(lt>rt){v=lv;t=lt}
+    else if(rt>lt){v=rv;t=rt}
+    else{v=union(lv,rv);t=Date.now()}
+    out.data[k]=v;out.ts[k]=t;
+    if(v!==lv)out.apply.push(k);
+    if(v!==rv)out.push=true;
+  });
+  return out;
+}
+function collect(){const d={};for(let i=0;i<LS().length;i++){const k=LS().key(i);if(isSK(k))d[k]=LS().getItem(k)}return d}
+const gh=(p,o)=>fetch('https://api.github.com'+p,Object.assign({},o,{headers:{'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json','Content-Type':'application/json'}}));
+function refreshUI(){
+  if(window.hbReload)window.hbReload();
+  if(window.dsReload)window.dsReload();
+  try{if(activeTab==='month')renderMonthGrid();else if(activeTab==='day')renderDayView();else if(activeTab==='expense')renderExpenseView()}catch(e){}
+}
+async function sync(){
+  if(!cfg||!cfg.gist||busy)return;
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){status('off');return}
+  busy=true;lastRun=Date.now();status('busy');
+  try{
+    const r=await gh('/gists/'+cfg.gist);
+    if(r.status===401||r.status===403)throw new Error('token');
+    if(r.status===404)throw new Error('gist');
+    if(!r.ok)throw new Error('net');
+    const j=await r.json(),f=j.files&&j.files['naatkaatti.json'];
+    const txt=f?(f.truncated?await (await fetch(f.raw_url)).text():f.content):'{}';
+    let remote={data:{},ts:{}};const o=JSON.parse(txt||'{}');
+    if(o&&o.c)remote=await dec(o);
+    const local={data:collect(),ts:Object.assign({},ts)};
+    const m=merge(local,remote);
+    if(m.apply.length){wr('sync-backup',JSON.stringify(local));m.apply.forEach(k=>wr(k,m.data[k]))}
+    ts=m.ts;wr('sync-ts',JSON.stringify(ts));
+    if(m.push){
+      const p=await gh('/gists/'+cfg.gist,{method:'PATCH',body:JSON.stringify({files:{'naatkaatti.json':{content:await enc({data:m.data,ts:m.ts})}}})});
+      if(!p.ok)throw new Error('net');
+    }
+    cfg.last=Date.now();wr('sync-cfg',JSON.stringify(cfg));
+    if(m.apply.length)refreshUI();
+    status('ok');
+  }catch(e){status(ST[e.message]?e.message:'net')}
+  finally{busy=false}
+}
+async function connect(token,pass){
+  cfg={token,pass,gist:null};
+  const r=await gh('/gists?per_page=100');
+  if(r.status===401||r.status===403)throw new Error('token');
+  if(!r.ok)throw new Error('net');
+  let g=(await r.json()).find(x=>x.description==='naatkaatti-sync');
+  if(!g){
+    const c=await gh('/gists',{method:'POST',body:JSON.stringify({description:'naatkaatti-sync',public:false,files:{'naatkaatti.json':{content:'{}'}}})});
+    if(!c.ok)throw new Error('net');g=await c.json();
+  }
+  cfg.gist=g.id;wr('sync-cfg',JSON.stringify(cfg));
+  await sync();
+  if(cur==='pass'||cur==='token')throw new Error(cur);
+}
+function drawModal(){
+  $('sy-setup').style.display=cfg?'none':'block';$('sy-conn').style.display=cfg?'block':'none';
+  $('sy-disc').style.display=cfg?'block':'none';$('sy-go').textContent=cfg?'இப்போது ஒத்திசை':'இணை';$('sy-err').textContent='';
+}
+$('sync-btn').addEventListener('click',()=>{drawModal();$('sy-overlay').classList.add('active')});
+$('sy-close').addEventListener('click',()=>$('sy-overlay').classList.remove('active'));
+$('sy-overlay').addEventListener('click',e=>{if(e.target.id==='sy-overlay')$('sy-overlay').classList.remove('active')});
+$('sy-disc').addEventListener('click',()=>{cfg=null;try{LS().removeItem('sync-cfg')}catch(e){}status('none');drawModal()});
+$('sy-go').addEventListener('click',async()=>{
+  if(cfg){await sync();return}
+  const t=$('sy-token').value.trim(),p=$('sy-pass').value;
+  if(!t||p.length<6){$('sy-err').textContent='டோக்கன் மற்றும் குறைந்தது 6 எழுத்து கடவுச்சொல் தேவை.';return}
+  $('sy-go').disabled=true;status('busy');
+  try{await connect(t,p);$('sy-token').value='';$('sy-pass').value='';drawModal()}
+  catch(e){cfg=null;try{LS().removeItem('sync-cfg')}catch(x){}status('none');$('sy-err').textContent=(ST[e.message]||ST.net)[1]}
+  finally{$('sy-go').disabled=false}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastRun>30000)sync()});
+setInterval(()=>{if(Date.now()-lastRun>300000)sync()},60000);
+window.nkSync={sync,merge,enc,dec};
+status(cfg?'ok':'none');if(cfg)setTimeout(sync,1500);
 })();
 
 // ============ Festivals & Government Holidays ============
@@ -1716,7 +1906,8 @@ async function renderMonthGrid(){
     div.className = 'day-cell' + (cell.other ? ' other-month':'') + (isToday(cell.date) ? ' today':'') + (holidayName ? ' holiday':'');
     if(holidayName) div.title = holidayName;
     div.innerHTML = `<div class="t-num">${tInfo.day}</div><div class="g-num">${cell.date.getDate()}</div>`
-      + (holidayName ? '<div class="holiday-dot"></div>' : '');
+      + (holidayName ? '<div class="holiday-dot"></div>' : '')
+      + (window.dsInfo && window.dsInfo(cell.date) ? '<div class="ds-dot"></div>' : '');
     div.addEventListener('click', ()=>{ selectedDate = new Date(cell.date); switchTab('day'); });
     grid.appendChild(div);
 
@@ -1753,6 +1944,7 @@ async function renderDayView(){
   document.getElementById('dh-tdate').textContent = `${tInfo.name} ${tInfo.day}, ${tWeekday}`;
   document.getElementById('dh-tsub').textContent = `தமிழ் ஆண்டு: ${tYear}`;
 
+  if(window.dsDay) window.dsDay(selectedDate);
   const holidayName = getHoliday(selectedDate);
   const banner = document.getElementById('holiday-banner');
   if(holidayName){
@@ -1872,7 +2064,8 @@ function switchTab(tab){
   document.getElementById('view-month').classList.toggle('active', tab==='month');
   document.getElementById('view-day').classList.toggle('active', tab==='day');
   document.getElementById('view-expense').classList.toggle('active', tab==='expense');
-  document.getElementById('view-timer').classList.toggle('active', tab==='timer');
+  document.getElementById('view-roadmap').classList.toggle('active', tab==='roadmap');
+  if(tab==='roadmap' && window.dsRender) window.dsRender();
   document.getElementById('view-habit').classList.toggle('active', tab==='habit');
   if(tab==='habit' && window.hbRender) window.hbRender();
   document.getElementById('month-nav').style.display = tab==='month' ? 'flex':'none';
