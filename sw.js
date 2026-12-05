@@ -1,4 +1,4 @@
-const CACHE_NAME = 'naatkaatti-v16';
+const CACHE_NAME = 'naatkaatti-v17';
 const ASSETS = [
   './index.html',
   './manifest.json',

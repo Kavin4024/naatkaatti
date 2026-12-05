@@ -379,6 +379,17 @@
   .ds-row.today{background:rgba(168,114,31,.12);}
   .ds-rn{flex:none;width:58px;font-size:10.5px;color:var(--muted);line-height:1.3;}
   .ds-rt{flex:1;font-size:12.5px;line-height:1.4;}
+  .ds-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle;}
+  .ds-xp{font-size:11.5px;color:var(--muted);margin-top:3px;}
+  .ds-note{font-size:12.5px;line-height:1.6;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);}
+  .ds-sk{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-top:1px solid var(--glass-border);font-size:13px;}
+  .ds-dots button{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);background:transparent;margin-left:5px;cursor:pointer;}
+  .ds-dots button.on{background:var(--accent);border-color:var(--accent);}
+  .ds-bg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+  .ds-bd{padding:12px 6px;text-align:center;}
+  .ds-bd .e{font-size:24px;}
+  .ds-bd .n{font-size:10.5px;font-weight:600;margin-top:4px;}
+  .ds-bd.lock{opacity:.35;filter:grayscale(1);}
   .day-cell .ds-dot{position:absolute;top:6px;left:6px;width:5px;height:5px;border-radius:50%;background:#6b4fa0;}
 
   /* ---- Habit builder ---- */
@@ -551,7 +562,7 @@
 </style>
 </head>
 <body>
-<div id="build-version" style="position:fixed; bottom:4px; right:8px; font-size:8px; color:var(--muted); opacity:0.45; z-index:999; font-family:'JetBrains Mono',monospace; pointer-events:none;">v16</div>
+<div id="build-version" style="position:fixed; bottom:4px; right:8px; font-size:8px; color:var(--muted); opacity:0.45; z-index:999; font-family:'JetBrains Mono',monospace; pointer-events:none;">v17</div>
 <div class="app">
   <header>
     <div class="top-row">
@@ -685,13 +696,17 @@
   <div class="view" id="view-roadmap">
     <div class="ds-scroll">
       <div class="ds-card ds-head">
-        <div class="ds-ringwrap"><svg viewBox="0 0 80 80"><circle class="ds-rb" cx="40" cy="40" r="34"/><circle id="ds-ring" cx="40" cy="40" r="34"/></svg><div class="ds-rl" id="ds-rl">0/120</div></div>
-        <div><div class="ds-phase" id="ds-phase">Data Science பாதை</div><div class="ds-week" id="ds-wk">120 நாள் · வாரம் 5 நாள்</div><div class="ds-sub">திங்கள் – வெள்ளி கற்றல், வார இறுதி ஓய்வு</div></div>
+        <div class="ds-ringwrap"><svg viewBox="0 0 80 80"><circle class="ds-rb" cx="40" cy="40" r="34"/><circle id="ds-ring" cx="40" cy="40" r="34"/></svg><div class="ds-rl" id="ds-rl">0/240</div></div>
+        <div><div class="ds-phase" id="ds-phase">Data Science பாதை</div><div class="ds-week" id="ds-wk"></div><div class="ds-xp" id="ds-xp"></div></div>
       </div>
-      <div class="ds-lab">இன்றைய தலைப்பு</div>
+      <div class="ds-lab">இன்றைய பணி</div>
       <div class="ds-card ds-today" id="ds-today"></div>
-      <div class="ds-lab">முழு பாதை · 24 வாரங்கள்</div>
+      <div class="ds-lab">8 நிலைகள் · 240 நாள் <a href="https://claude.ai/artifact/E4jhEzFTBKkVqvqTPuAj1C" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent);margin-left:6px;">Block 1 முழு வழிகாட்டி</a></div>
       <div id="ds-weeks"></div>
+      <div class="ds-lab">திறன் மதிப்பீடு (0–4)</div>
+      <div class="ds-card" id="ds-skills"></div>
+      <div class="ds-lab">பேட்ஜ்கள்</div>
+      <div class="ds-bg" id="ds-badges"></div>
     </div>
   </div>
 
@@ -1289,7 +1304,7 @@ document.getElementById('ex-modal-save').addEventListener('click', async ()=>{
 document.getElementById('prev-expense-day').addEventListener('click', ()=>{ expenseDate.setDate(expenseDate.getDate()-1); renderExpenseView(); });
 document.getElementById('next-expense-day').addEventListener('click', ()=>{ expenseDate.setDate(expenseDate.getDate()+1); renderExpenseView(); });
 
-// ============ Data Science Roadmap (120 learning days) ============
+// ============ Data Science Mentor Roadmap (8 blocks, 240 days) ============
 (function(){
 const $=id=>document.getElementById(id);
 const P=n=>String(n).padStart(2,'0');
@@ -1299,100 +1314,344 @@ const ad=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const ld=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const PH=['அடிப்படை','கணிதம் & SQL','பகுப்பாய்வு','மெஷின் லேர்னிங்','டீப் லேர்னிங் & GenAI','டிப்ளாய் & வேலை'];
-const W=[
-['Python Basics',0,'Setup: Python, VS Code, Jupyter','Variables, types, operators','Conditions and loops','Functions and modules','Mini project: expense calculator'],
-['Python for Data',0,'Lists, tuples, sets','Dictionaries and comprehensions','Files, JSON, CSV','Errors and OOP basics','Project: text analyzer'],
-['NumPy and Pandas I',0,'NumPy arrays','Vectorization, broadcasting','Pandas Series and DataFrame','Select, filter, sort','Project: clean a messy CSV'],
-['Pandas Deep Dive',0,'Missing data and dtypes','GroupBy and aggregation','Merge, join, concat','Dates and time series','Project: sales analysis report'],
-['Statistics',1,'Mean, median, variance','Probability basics','Distributions','Sampling and CLT','Practice: statistics in Python'],
-['Inference',1,'Confidence intervals','Hypothesis testing','t-test and chi-square','A/B testing','Project: A/B test analysis'],
-['SQL Essentials',1,'SELECT, WHERE, ORDER BY','Aggregates and GROUP BY','JOINs','Subqueries and CTEs','Practice: 15 SQL problems'],
-['Advanced SQL',1,'Window functions','Date and string functions','Query optimization basics','SQL with Python (sqlite, pandas)','Project: SQL business questions'],
-['EDA',2,'EDA workflow','Univariate analysis','Bivariate and correlation','Outliers and missing values','Project: EDA on a real dataset'],
-['Visualization',2,'Matplotlib basics','Seaborn plots','Plotly interactive charts','Visual storytelling','Project: visual report'],
-['BI Dashboards',2,'Power BI or Tableau intro','Data modeling in BI','DAX or calculated fields','Build a dashboard','Project: KPI dashboard'],
-['Data Collection',2,'Web scraping basics','APIs and JSON','Data cleaning pipelines','Feature creation','Project: build your own dataset'],
-['ML Basics',3,'ML workflow and types','Train-test split, overfitting','Linear regression','Regression metrics','Project: price prediction'],
-['Classification',3,'Logistic regression','Confusion matrix, precision, recall','Decision trees','KNN and Naive Bayes','Project: churn prediction'],
-['Better Models',3,'Random forest','Gradient boosting (XGBoost)','Cross-validation','Hyperparameter tuning','Project: model comparison'],
-['Feature Engineering',3,'Encoding categorical data','Scaling and pipelines','Imbalanced data','Feature selection','Project: end-to-end pipeline'],
-['Unsupervised Learning',3,'K-means clustering','Hierarchical clustering','PCA','Anomaly detection','Project: customer segmentation'],
-['Model Quality',3,'Bias vs variance','Explainability with SHAP','Time series forecasting','Recommender basics','Project: demand forecasting'],
-['Deep Learning',4,'Neural network basics','Loss, optimizers, training','First model in Keras or PyTorch','CNN for images','Project: image classifier'],
-['NLP',4,'Text preprocessing','TF-IDF and embeddings','Sentiment analysis','Transformers overview','Project: text classifier'],
-['GenAI for Data',4,'LLM basics and prompting','LLM APIs and structured output','Embeddings and vector search','RAG app basics','Project: Q&A over your documents'],
-['Engineering',5,'Git and GitHub','Clean code, virtual environments','Streamlit app','Deploy a model online','Project: deployed ML app'],
-['Capstone',5,'Choose a real problem','Data collection and EDA','Modeling and evaluation','App and README','Case-study write-up'],
-['Job Ready',5,'Resume and LinkedIn','SQL and Python interview drills','Statistics and ML questions','Case study and mock interview','Apply, network, plan next steps']
+const TOTAL=240;
+const BL=[
+['Foundation Builder','Python · Excel · Git',`Set up your lab|Install Python, VS Code, Colab; build a tip-and-split calculator
+Variables, types, strings|Clean a messy list of names; validate a 10-digit mobile number
+Decisions and loops|FizzBuzz, grade classifier, number-guessing game
+Lists, tuples, sets|Dedupe emails with a set; print the top 3 expenses
+Dictionaries|Word-frequency counter; group marks into A/B/C bands
+Mission: Expense Tracker|Command-line tracker with categories, totals and a budget warning
+Functions|Refactor the tracker into functions tested with assert
+Comprehensions, lambda, sorting|Add GST to a price list; sort dicts by amount
+Files, CSV, JSON|Read an expenses CSV, total by category, write report.csv
+Errors and debugging|Make the CSV reader skip and log bad rows
+Modules, pip, venv|Call the Open-Meteo API for Chennai inside a virtual environment
+Mission: Weather Logger|Log weather for 3 cities to CSV; compute average temperature
+Excel foundations|Monthly budget sheet with formulas and overspend highlighting
+Lookups and logic|XLOOKUP and SUMIFS: sales by region and month
+Cleaning data in Excel|Clean a messy contacts sheet; combine 3 CSVs with Power Query
+PivotTables and charts|Superstore: sales by category, region, month; top 5 products
+Excel dashboard|One-page dashboard with slicers and a KPI row
+Mission: Excel Sales Analyst|Answer 8 business questions with 5 insights and 2 recommendations
+Command line and Git|Version the tracker with 5 meaningful commits
+GitHub and READMEs|Publish two repos with clear READMEs
+Notebooks and first Pandas look|Load Superstore with read_csv; replicate one pivot with groupby
+Math for data work|Percent change and CAGR functions; mean vs median
+Problem-solving practice|Solve 5 easy problems within 60 minutes
+Mission: Personal Data Dive|Analyse your own anonymised data and find 3 findings`,
+'Foundation exam: Python CSV clean-and-summarise, Excel pivot and chart, Git push with README, 2-minute spoken walkthrough','Polish Portfolio Piece 1: Expense Tracker repo and Excel dashboard; update your skill tracker'],
+['Data Wrangler','NumPy · Pandas · SQL',`NumPy arrays|Create, index and slice arrays; time vectorised vs loop
+NumPy operations|Broadcasting, aggregation, random numbers; simulate dice rolls
+Pandas Series and DataFrame|Build frames; select rows with loc and iloc
+Filtering and sorting|Boolean masks; query a movies dataset
+Missing data and dtypes|Find, fill and drop NaN; fix wrong types
+Mission: Clean a Messy Dataset|Clean a dirty CSV end-to-end; document each decision
+GroupBy and aggregation|Sales by region and category with agg
+Merge, join, concat|Combine orders with customers; check join sizes
+Dates and time series basics|Parse dates; resample monthly; day-of-week patterns
+Text and category cleaning|str methods, replace, standardise categories
+Apply, map and reshaping|Pivot, melt and apply a custom function
+Mission: Retail Analysis Notebook|Answer 10 questions with Pandas and write findings
+Why SQL matters|Install SQLite and DB Browser; create tables; first SELECT
+SELECT, WHERE, ORDER BY|Filter and sort a customers table; LIMIT and DISTINCT
+Aggregates and GROUP BY|COUNT, SUM, AVG with HAVING on orders data
+JOINs|INNER and LEFT JOIN across customers, orders, products
+Subqueries|Customers above average spend; nested queries
+Mission: SQL Detective|Answer 10 business questions from a 4-table database
+SQL practice day|15 problems on SQLBolt and Mode
+SQL with Pandas|Run SQL from Python; compare with groupby results
+Data quality checks|Duplicates, outliers, ranges; write a validation script
+Reading messy real data|Load an open dataset from data.gov.in; list its problems
+Cleaning pipeline functions|Turn cleaning steps into reusable functions
+Mission: Cleaning Pipeline|One script turns raw data into an analysis-ready file`,
+'Wrangler exam: clean a dirty CSV in Pandas, answer 5 questions in SQL, push to GitHub','Publish the cleaning-pipeline and SQL-queries repo with a README'],
+['Insight Hunter','Advanced SQL · Statistics · EDA · Visualization',`Window functions|ROW_NUMBER, RANK and running totals on sales
+CTEs and complex joins|Rewrite nested queries as readable CTEs
+Date and string functions in SQL|Monthly trends and cohort-style summaries
+Query performance basics|Indexes and EXPLAIN; rewrite a slow query
+SQL interview practice|Solve 8 interview-style SQL questions
+Mission: SQL Business Report|10 questions on an e-commerce database with insights
+Descriptive statistics|Mean, median, variance, percentiles in Python
+Probability basics|Simulate coin flips; conditional probability examples
+Distributions|Normal and binomial; plot and interpret
+Sampling and CLT|Simulate sampling; see the CLT with histograms
+Correlation vs causation|Correlation matrix; spot a spurious correlation
+Mission: Stats Detective|Explain a skewed dataset with the right statistics
+EDA workflow|Questions first; structure an EDA notebook
+Univariate analysis|Histograms, boxplots, value counts for every column
+Bivariate analysis|Scatter plots, group comparisons, crosstabs
+Outliers and missing values|Detect with IQR; decide keep, fix or drop
+Feature intuition|Create ratios, bins and date features
+Mission: EDA Sprint|Full EDA on a new dataset with written insights
+Matplotlib basics|Line, bar, scatter with proper labels
+Seaborn plots|Distributions, heatmaps, pair plots
+Plotly interactive charts|Interactive dashboard-style charts
+Visual storytelling|Choose the right chart; fix a misleading chart
+LinkedIn and GitHub profile|Photo, headline, pinned repos
+Mission: Project 1 EDA Report|Polish the EDA notebook into a portfolio report`,
+'Insight exam: SQL window query, statistical explanation and a 5-chart EDA on an unseen dataset','Ship Project 1 (EDA report) on GitHub; update LinkedIn'],
+['Business Storyteller','Power BI · A/B testing · Business metrics',`Power BI setup and tour|Install Desktop; load a CSV; build a first visual
+Power Query in Power BI|Clean and shape data; merge queries
+Data modeling|Star schema and relationships; fix a bad model
+DAX basics|Measures, CALCULATE, simple time intelligence
+Visuals and formatting|Slicers, cards, tooltips, themes
+Mission: Sales Dashboard|Interactive dashboard with 5 KPIs and drill-through
+Hypothesis testing|Null vs alternative; p-values explained honestly
+t-tests and chi-square|Run both in Python; interpret in plain language
+Confidence intervals|Compute and explain intervals for a mean
+A/B testing design|Sample size, power, common pitfalls
+Analysing an A/B test|Run a full test; write a recommendation
+Mission: A/B Test Case|Analyse a marketing experiment dataset end-to-end
+Business metrics|Revenue, retention, churn, CAC, LTV explained
+Cohort and funnel analysis|Build a retention table and a funnel in SQL or Pandas
+Dashboard design principles|Redesign a cluttered dashboard
+Data storytelling|Write a 1-page insight memo with a clear recommendation
+Linear algebra intuition|Vectors, matrices, dot product with NumPy
+Mission: Business Case Study|Diagnose why sales dropped; present 3 findings
+Calculus and gradients|Derivative intuition; hand-code gradient descent
+Probability for ML|Bayes rule, likelihood, a Naive Bayes by hand
+Resume draft v1|One-page resume with quantified project bullets
+Excel and Power BI practice|Rebuild one dashboard in both tools
+Mock presentation|Present a dashboard in 3 minutes; record yourself
+Mission: Project 2 Dashboard and A/B|Package the Power BI dashboard and A/B case`,
+'Storyteller exam: Power BI dashboard from raw data, an A/B analysis and a one-page memo','Ship Project 2; get resume v1 reviewed by a friend'],
+['ML Apprentice','Supervised machine learning',`What ML really is|Problem types, workflow, baseline thinking
+Train-test split and overfitting|Split data; see overfitting with polynomial fits
+Linear regression|Fit with scikit-learn; interpret coefficients
+Regression metrics|MAE, RMSE, R-squared; compare to a baseline
+Regularisation|Ridge and Lasso; see coefficient shrinkage
+Mission: House Price Predictor|End-to-end regression with a baseline and write-up
+Logistic regression|Predict a binary outcome; read probabilities
+Classification metrics|Confusion matrix, precision, recall, F1
+Decision trees|Fit, visualise, control depth
+KNN and Naive Bayes|Compare simple classifiers
+Cross-validation|K-fold; avoid data leakage
+Mission: Kaggle Titanic|Submit a baseline and one improvement
+Random forests|Fit, tune, read feature importance
+Gradient boosting|First XGBoost or LightGBM model
+Hyperparameter tuning|GridSearch and RandomizedSearch properly
+Pipelines|Preprocessing plus model in one scikit-learn pipeline
+Handling imbalanced data|Class weights, resampling, the right metrics
+Mission: Churn Predictor|Full pipeline with business interpretation
+Model comparison|Fair comparison table of 5 models
+Error analysis|Study where the model fails
+Explaining models|Feature importance and SHAP basics
+ML interview basics|Bias-variance, overfitting, metrics Q&A
+Writing ML READMEs|Document problem, data, method, results
+Mission: Project 3 Prediction|Polish the best prediction project for GitHub`,
+'Apprentice exam: build, validate and explain a classifier on an unseen dataset','Ship Project 3 with a clear README and results table'],
+['ML Practitioner','Feature engineering · Kaggle · Clustering · Forecasting',`Encoding categorical data|One-hot, ordinal, target encoding trade-offs
+Scaling and transformations|Standardise; log-transform skewed features
+Feature creation|Date, ratio and interaction features
+Feature selection|Correlation, importance, simple filters
+Leakage hunting|Spot and fix three leakage examples
+Mission: Feature Engineering Sprint|Lift a baseline score through features alone
+K-means clustering|Choose k; interpret clusters
+Hierarchical clustering|Dendrograms and segments
+PCA|Reduce dimensions; explained variance
+Anomaly detection|Isolation forest on transactions
+Customer segmentation|RFM analysis plus clustering
+Mission: Segmentation Project|Segment customers and propose 3 actions
+Time series basics|Trend, seasonality, train-test for time
+Forecasting baselines|Naive, moving average, then a simple model
+Evaluating forecasts|MAPE and backtesting windows
+Recommender basics|Popularity and similarity recommenders
+Kaggle competition setup|Pick a live playground competition; read the rules
+Mission: Kaggle First Submission|Baseline submission with a clean notebook
+Kaggle iteration 1|Improve with features; track score changes
+Kaggle iteration 2|Try boosting and tuning; log experiments
+Ensembling basics|Blend two models; check gains honestly
+Reading others' notebooks|Study 2 top notebooks; list techniques learned
+Experiment tracking habits|Keep an experiment log; version notebooks
+Mission: Kaggle Write-up|Publish your notebook with lessons learned`,
+'Practitioner exam: engineer features, validate properly and beat a baseline on a new dataset','Kaggle notebook public; start applying to analyst roles'],
+['AI Builder','Deep learning · NLP · GenAI and RAG · Deployment',`Neural network basics|Perceptron, layers, activations by hand
+Training loop|Loss, backprop idea, optimisers in PyTorch or Keras
+First deep model|Classify tabular or MNIST data
+CNN for images|Train a small image classifier
+Transfer learning|Fine-tune a pretrained model
+Mission: Image Classifier|Classify your own photo set with a short report
+Text preprocessing|Tokenise, clean, stop words
+TF-IDF and embeddings|Search similar documents
+Sentiment analysis|Baseline model, then a transformer
+Transformers overview|Attention idea; Hugging Face pipelines
+Evaluating text models|Metrics and error analysis for text
+Mission: Text Classifier|Classify reviews or complaints end-to-end
+LLM basics and prompting|Prompt patterns, limits, hallucinations
+LLM APIs|Call an API with structured output
+Embeddings and vector search|Embed documents; semantic search
+RAG basics|Chunk, retrieve, answer with sources
+Evaluating GenAI apps|Test sets, failure cases, honest limits
+Mission: Document Q&A|Q&A over your own PDFs with citations
+Streamlit basics|Turn a notebook into an app
+Deploying an app|Deploy to Streamlit Community Cloud
+Docker and APIs overview|Optional awareness: FastAPI and container basics
+Responsible AI|Bias, privacy and data-consent checklist
+Polishing demos|Record a 90-second demo video
+Mission: Project 4 Deployed App|Ship a live AI or ML app with a README`,
+'Builder exam: deploy a small model or RAG app and explain the trade-offs','Ship Project 4 with a live link; resume v2'],
+['Job-Ready','Capstone · Interviews · Applications',`Capstone problem selection|Pick a real problem with accessible data
+Capstone: data and EDA|Collect, clean, explore, document
+Capstone: baseline model|Baseline first, then iterate
+Capstone: improvement|Features, tuning, honest validation
+Capstone: communicate|Charts and a business recommendation
+Mission: Capstone Demo|Record a 3-minute walkthrough
+SQL interview drills|10 timed questions
+Python interview drills|8 timed coding questions
+Statistics questions|Explain p-values, CLT and A/B tests aloud
+ML questions|Bias-variance, metrics, leakage aloud
+Case studies|Walk through 2 business cases
+Mission: Mock Interview 1|Full mock with a friend or recorded
+Resume v3|Tailor to 3 job descriptions
+LinkedIn and networking|Message 5 people politely and ask for advice
+Job search system|Track applications in a sheet; set weekly targets
+Portfolio polish|Pin your best 4 repos; fix READMEs
+Behavioural questions|Prepare 5 STAR stories
+Mission: Mock Interview 2|Timed technical plus behavioural round
+Apply: batch 1|Submit 10 tailored applications
+Apply: batch 2|Follow up; refine the resume from feedback
+Salary and offers basics|Research ranges; practise negotiating honestly
+Skills gap review|Compare job posts with your tracker; pick 1 gap
+Keep-learning plan|Choose optional topics; write a 90-day plan
+Mission: Mock Interview 3|Final mock; collect feedback`,
+'Final exam: timed SQL, Python and ML tasks plus a portfolio walkthrough','Capstone shipped, applications live, 90-day plan written']
 ];
-const DAYS=[];W.forEach((w,i)=>{for(let j=0;j<5;j++)DAYS.push({n:DAYS.length+1,w:i+1,p:w[1],wt:w[0],t:w[2+j]})});
-let start=ld('ds-start',null),doneSet=new Set(ld('ds-done',[])),dates=[],map={};
-const wk=d=>d.getDay()===0||d.getDay()===6;
-function build(){
-  dates=[];map={};if(!start)return;
-  let d=pd(start);while(wk(d))d=ad(d,1);
-  for(let i=0;i<120;i++){dates.push(d);map[dk(d)]=i+1;d=ad(d,1);while(wk(d))d=ad(d,1)}
+BL.forEach(b=>{b[2]=b[2].split('\n')});
+const SK=['Python','Excel','SQL','Statistics','Pandas / EDA','Visualization','Power BI','Machine learning','Deep learning / GenAI','Git / GitHub'];
+const KL={learn:'📘 கற்றல்',mission:'🎯 மிஷன்',boss:'🥊 வாராந்திர பாஸ்',exam:'📝 மாதாந்திர தேர்வு',milestone:'🏆 மைல்கல்'};
+const DEF={done:{},boss:{},exam:{},pauses:[],paused:false,comeback:0,skills:{}};
+let prog=Object.assign({},DEF,ld('ds2',{})),sel=0,note='';
+const save=()=>sv('ds2',prog);
+function dayInfo(n){
+  const b=Math.floor((n-1)/30),k=(n-1)%30+1;
+  const kind=k===30?'milestone':k===29?'exam':(k%7===0&&k<=28)?'boss':(k%7===6)?'mission':'learn';
+  const ent=i=>BL[b][2][i-1-Math.floor(i/7)].split('|');
+  let t,task;
+  if(kind==='learn'||kind==='mission'){const e=ent(k);t=e[0];task=e[1]}
+  else if(kind==='boss'){t='Catch-up, revision and weekly boss';const ts=[];for(let i=k-6;i<k;i++)ts.push(ent(i)[0]);task='Finish missed work first, then 3 no-copy-paste tasks on: '+ts.join('; ')+'. Score 0–6, pass at 4.'}
+  else if(kind==='exam'){t='Monthly exam · '+BL[b][0];task=BL[b][3]+'. Pass mark 70%.'}
+  else{t='Milestone · '+BL[b][0];task=BL[b][4]}
+  return {n,b,k,kind,t,task};
 }
-build();
-const fmtD=d=>d.getDate()+'/'+(d.getMonth()+1);
-function info(date){const n=map[dk(date)];return n?{n,t:DAYS[n-1].t,done:doneSet.has(n)}:null}
-function refreshOthers(){
-  try{if(typeof activeTab!=='undefined'){if(activeTab==='day')renderDayView();if(activeTab==='month')renderMonthGrid()}}catch(e){}
+const cur=()=>{for(let n=1;n<=TOTAL;n++)if(!prog.done[n])return n;return TOTAL+1};
+function xp(){
+  let x=0;
+  Object.keys(prog.done).forEach(n=>{
+    const m=prog.done[n].m,i=dayInfo(+n);
+    if(i.kind==='boss')x+=(prog.boss[n]>=4?60:10);
+    else if(i.kind==='exam')x+=150;
+    else if(i.kind==='milestone')x+=200;
+    else x+=(i.kind==='mission'?(m==='m'?46:50):(m==='m'?6:10));
+  });
+  return x;
 }
-function toggle(n){
-  if(doneSet.has(n))doneSet.delete(n);else doneSet.add(n);
-  sv('ds-done',Array.from(doneSet));render();refreshOthers();
+const passed=()=>Object.keys(prog.exam).filter(n=>prog.exam[n]>=70).length;
+const wkS=d=>ad(d,-((d.getDay()+6)%7));
+function streak(){
+  const cnt={};Object.keys(prog.done).forEach(n=>{const v=prog.done[n];if(v.d){const k=dk(wkS(pd(v.d)));cnt[k]=(cnt[k]||0)+1}});
+  let w=wkS(today()),s=0;
+  for(let i=0;i<80;i++,w=ad(w,-7)){
+    const end=ad(w,6);
+    if(prog.pauses.some(p=>pd(p.s)<=end&&(!p.e||pd(p.e)>=w)))continue;
+    if((cnt[dk(w)]||0)>=4)s++;else if(i===0)continue;else break;
+  }
+  return s;
 }
+function lastDate(){let m=null;Object.keys(prog.done).forEach(n=>{const d=prog.done[n].d;if(d&&(!m||d>m))m=d});return m}
+function mentor(c){
+  if(prog.paused)return '⏸ இடைவேளையில் உள்ளாய். முன்னேற்றம் பாதுகாப்பாக உள்ளது. தயாரானதும் தொடரலாம்.';
+  const ld_=lastDate();
+  if(!ld_)return '🌱 Day 1-ல் தொடங்கு. 40 நிமிடம் போதும்; பின்தங்கும் பயம் வேண்டாம்.';
+  const gap=Math.round((today()-pd(ld_))/864e5);
+  if(gap<=1)return '🔥 அருமையான ஓட்டம்! இதே வேகத்தில் தொடர்.';
+  if(gap<=3)return '😌 பரவாயில்லை. catch-up நாள் இருக்கிறது; நீ பின்தங்கவில்லை.';
+  if(gap<=7)return '⚡ optional பகுதிகளை விடு. இன்று minimum mode (30–45 நிமிடம்) மட்டும் செய்.';
+  return '🔄 மீண்டும் வரவேற்கிறேன்! 30 நிமிட re-entry: உன் கடைசி notebook-ஐ மீண்டும் இயக்கி, Day '+Math.max(1,c-1)+'-லிருந்து தொடங்கு.';
+}
+function act(n,a,v){
+  const i=dayInfo(n),tk=dk(today());note='';
+  if(a==='undo'){delete prog.done[n]}
+  else if(a==='full'||a==='min'){prog.done[n]={m:a==='min'?'m':'f',d:tk}}
+  else if(a==='boss'){prog.boss[n]=v;prog.done[n]={m:'b',d:tk};if(v<4)note='இரண்டு பலவீனமான தலைப்புகளை அடுத்த catch-up நாளில் மீண்டும் செய். தவறில்லை, இது கற்றலின் பகுதி.'}
+  else if(a==='exam'){prog.exam[n]=v;if(v>=70){prog.done[n]={m:'e',d:tk};note='🎉 தேர்ச்சி! புதிய நிலை திறந்தது: '+(i.b<7?BL[i.b+1][0]:'நீ வேலைக்கு தயார்')}else note='இது தோல்வி அல்ல. பலவீனமான பகுதியில் 3–5 நாள் செலவிட்டு மீண்டும் முயற்சி செய்.'}
+  save();render();refresh();
+}
+function refresh(){try{if(typeof activeTab!=='undefined'){if(activeTab==='day')renderDayView();if(activeTab==='month')renderMonthGrid()}}catch(e){}}
 function render(){
-  const C=2*Math.PI*34,dn=doneSet.size,tk=dk(today());
-  $('ds-ring').style.strokeDasharray=C;$('ds-ring').style.strokeDashoffset=C*(1-dn/120);
-  $('ds-rl').textContent=dn+'/120';
-  const cn=start?map[tk]:0,box=$('ds-today');
-  if(cn){$('ds-phase').textContent=PH[DAYS[cn-1].p];$('ds-wk').textContent='வாரம் '+DAYS[cn-1].w+' · '+DAYS[cn-1].wt}
-  else{$('ds-phase').textContent='Data Science பாதை';$('ds-wk').textContent='120 நாள் · வாரம் 5 நாள்'}
-  if(!start){
-    box.innerHTML='<div class="ds-msg">திங்கள் முதல் வெள்ளி வரை தினமும் ஒரு தலைப்பு. 24 வாரங்களில் 120 நாள் கற்றல். எப்போது தொடங்க வேண்டும்?</div><div class="ds-btns"><button class="ds-btn pri" data-ds="mon">அடுத்த திங்கள்</button><button class="ds-btn" data-ds="today">இன்றே</button></div>';
-  }else if(cn){
-    const d=doneSet.has(cn);
-    box.innerHTML='<div class="ds-dnum">Day '+cn+' / 120 · '+PH[DAYS[cn-1].p]+'</div><div class="ds-topic">'+DAYS[cn-1].t+'</div><div class="ds-btns"><button class="ds-btn pri" data-ds="t" data-n="'+cn+'">'+(d?'முடிந்தது ✓ (நீக்க தட்டு)':'இன்று முடிந்தது ✓')+'</button><button class="ds-btn" data-ds="reset">தேதி மாற்று</button></div>';
+  const c=cur(),n=sel||c,N=Math.min(n,TOTAL),i=dayInfo(N),tk=dk(today());
+  const C=2*Math.PI*34,dn=Object.keys(prog.done).length,x=xp(),ps=passed();
+  $('ds-ring').style.strokeDasharray=C;$('ds-ring').style.strokeDashoffset=C*(1-dn/TOTAL);$('ds-rl').textContent=dn+'/'+TOTAL;
+  const cb=dayInfo(Math.min(c,TOTAL));
+  $('ds-phase').textContent='Lv '+Math.min(8,ps+1)+' · '+BL[cb.b][0];
+  $('ds-wk').textContent=BL[cb.b][1];
+  $('ds-xp').textContent=x+' XP · வார streak '+streak()+' · 🏅 '+badges().filter(b=>b[3]).length;
+  const box=$('ds-today');
+  if(prog.paused){
+    box.innerHTML='<div class="ds-dnum">⏸ இடைவேளை</div><div class="ds-msg" style="margin-top:6px;">'+mentor(c)+'</div><div class="ds-btns"><button class="ds-btn pri" data-a="resume">தொடரலாம் ▶</button></div>';
+  }else if(c>TOTAL&&!sel){
+    box.innerHTML='<div class="ds-topic">🎉 240 நாள் பாதை முடிந்தது!</div><div class="ds-msg">இனி புதிய திட்டங்களும் விண்ணப்பங்களும் தொடரட்டும்.</div>';
   }else{
-    let msg;
-    if(today()<dates[0])msg='தொடக்கம்: '+fmtD(dates[0])+' (Day 1: '+DAYS[0].t+')';
-    else if(today()>dates[119])msg='🎉 120 நாள் பாதை முடிந்தது! நீ வேலைக்குத் தயார்.';
-    else{const nx=dates.findIndex(x=>x>today());msg='இன்று ஓய்வு நாள் 😌 அடுத்து: Day '+(nx+1)+' · '+DAYS[nx].t+' ('+fmtD(dates[nx])+')'}
-    box.innerHTML='<div class="ds-msg">'+msg+'</div><div class="ds-btns"><button class="ds-btn" data-ds="reset">தேதி மாற்று</button></div>';
+    const d=prog.done[N],t=Math.round(i.kind==='learn'?2.5:i.kind==='boss'?2:3);
+    let btn='';
+    if(d)btn='<button class="ds-btn pri" data-a="undo" data-n="'+N+'">முடிந்தது ✓ (நீக்க தட்டு)</button>';
+    else if(i.kind==='boss')btn='<div class="ds-msg" style="width:100%">உன் மதிப்பெண் (0–6):</div>'+[0,1,2,3,4,5,6].map(v=>'<button class="ds-btn" data-a="boss" data-n="'+N+'" data-v="'+v+'">'+v+'</button>').join('');
+    else if(i.kind==='exam')btn='<div class="ds-msg" style="width:100%">உன் மதிப்பெண் %:</div>'+[40,50,60,70,80,90,100].map(v=>'<button class="ds-btn" data-a="exam" data-n="'+N+'" data-v="'+v+'">'+v+'</button>').join('');
+    else btn='<button class="ds-btn pri" data-a="full" data-n="'+N+'">முழு அமர்வு ✓ (+'+(i.kind==='milestone'?200:i.kind==='mission'?50:10)+' XP)</button><button class="ds-btn" data-a="min" data-n="'+N+'">குறைந்தபட்சம் 30–45 நிமி ✓</button>';
+    box.innerHTML='<div class="ds-dnum">Day '+N+' / '+TOTAL+' · '+BL[i.b][0]+'<span class="ds-tag">'+KL[i.kind]+'</span></div><div class="ds-topic">'+i.t+'</div><div class="ds-msg" style="margin-top:6px;">'+i.task+'</div><div class="ds-xp">⏱ '+t+' மணி · minimum mode 30–45 நிமிடம்</div><div class="ds-btns">'+btn+'</div>'
+      +(note?'<div class="ds-note">'+note+'</div>':'')+'<div class="ds-note">'+mentor(c)+'</div>'
+      +'<div class="ds-btns">'+(sel&&sel!==c?'<button class="ds-btn" data-a="cur">▶ தற்போதைய நாளுக்கு</button>':'')+'<button class="ds-btn" data-a="pause">⏸ இடைவேளை எடு</button></div>';
   }
   const L=$('ds-weeks');L.innerHTML='';
-  W.forEach((w,i)=>{
-    const days=DAYS.slice(i*5,i*5+5),dc=days.filter(x=>doneSet.has(x.n)).length;
+  BL.forEach((b,bi)=>{
     const el=document.createElement('details');el.className='ds-card ds-wk';
-    if(days.some(x=>x.n===cn)||(!cn&&i===0))el.open=true;
-    el.innerHTML='<summary><span>வாரம் '+(i+1)+' · '+w[0]+'</span><span>'+dc+'/5</span></summary>'
-      +days.map(x=>'<div class="ds-row'+(doneSet.has(x.n)?' done':'')+(x.n===cn?' today':'')+'" data-n="'+x.n+'"><div class="ds-chk">'+(doneSet.has(x.n)?'✓':'')+'</div><div class="ds-rn">Day '+x.n+(start?'<br>'+fmtD(dates[x.n-1]):'')+'</div><div class="ds-rt">'+x.t+'</div></div>').join('');
+    let done=0,rows='';
+    for(let k=1;k<=30;k++){
+      const nn=bi*30+k,q=dayInfo(nn),dd=!!prog.done[nn];if(dd)done++;
+      rows+='<div class="ds-row'+(dd?' done':'')+(nn===c?' today':'')+'" data-n="'+nn+'"><div class="ds-chk">'+(dd?'✓':'')+'</div><div class="ds-rn">Day '+nn+'<br>'+KL[q.kind].split(' ')[0]+'</div><div class="ds-rt">'+q.t+'</div></div>';
+    }
+    if(cb.b===bi)el.open=true;
+    el.innerHTML='<summary><span>Level '+(bi+1)+' · '+b[0]+'</span><span>'+done+'/30</span></summary>'+rows;
     L.appendChild(el);
   });
+  $('ds-skills').innerHTML=SK.map(s=>{const lv=prog.skills[s]||0;return '<div class="ds-sk"><span>'+s+'</span><span class="ds-dots">'+[0,1,2,3,4].map(l=>'<button data-s="'+s+'" data-l="'+l+'" class="'+(l<=lv&&lv>0?'on':'')+'" aria-label="'+l+'"></button>').join('')+'</span></div>'}).join('')
+    +'<div class="ds-xp" style="padding:8px 14px;">0 பார்த்ததில்லை · 1 டுடோரியல் · 2 docs உடன் · 3 தனியாக + விளக்கம் · 4 உண்மை திட்டத்தில்</div>';
+  $('ds-badges').innerHTML=badges().map(b=>'<div class="ds-card ds-bd'+(b[3]?'':' lock')+'"><div class="e">'+b[1]+'</div><div class="n">'+b[2]+'</div></div>').join('');
+}
+function badges(){
+  const ex=Object.keys(prog.exam).filter(n=>prog.exam[n]>=70).map(n=>dayInfo(+n).b);
+  const bosses=Object.keys(prog.boss).filter(n=>prog.boss[n]>=4).length;
+  const ic=['🌱','🧱','🔍','📊','🤖','🏹','🚀','🎓'];
+  return [['f','✨','First Light',!!prog.done[1]]].concat(BL.map((b,i)=>['b'+i,ic[i],b[0],ex.indexOf(i)>-1]),
+    [['bs','🥊','Boss Slayer',bosses>=5],['sk','🔥','4-Week Streak',streak()>=4],['cb','💪','Comeback Kid',!!prog.comeback]]);
 }
 $('view-roadmap').addEventListener('click',e=>{
-  const b=e.target.closest('[data-ds]'),r=e.target.closest('.ds-row');
+  const b=e.target.closest('[data-a]'),r=e.target.closest('.ds-row'),s=e.target.closest('[data-s]');
+  if(s){const l=+s.dataset.l,k=s.dataset.s;prog.skills[k]=(prog.skills[k]===l&&l>0)?l-1:l;save();render();return}
   if(b){
-    const a=b.dataset.ds;
-    if(a==='t'){toggle(+b.dataset.n);return}
-    if(a==='reset'&&!confirm('தொடக்க தேதியை மாற்றவா? (முடித்த நாட்கள் பாதுகாக்கப்படும்)'))return;
-    if(a==='reset'){start=null;sv('ds-start',null);build();render();refreshOthers();return}
-    let d=today();
-    if(a==='mon'){do{d=ad(d,1)}while(d.getDay()!==1)}
-    start=dk(d);sv('ds-start',start);build();render();refreshOthers();
-  }else if(r)toggle(+r.dataset.n);
+    const a=b.dataset.a,n=+b.dataset.n,v=+b.dataset.v;
+    if(a==='cur'){sel=0;note='';render();return}
+    if(a==='pause'){prog.paused=true;prog.pauses.push({s:dk(today()),e:null});save();render();return}
+    if(a==='resume'){
+      const p=prog.pauses[prog.pauses.length-1];if(p&&!p.e)p.e=dk(today());prog.paused=false;
+      const ld_=lastDate();if(ld_&&Math.round((today()-pd(ld_))/864e5)>=7)prog.comeback=1;
+      note='நல்வரவு! 30 நிமிட re-entry: உன் கடைசி notebook-ஐ மீண்டும் இயக்கு.';save();render();return;
+    }
+    act(n,a,v);
+  }else if(r){sel=+r.dataset.n;note='';render();const t=$('ds-today');if(t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'start'})}
 });
 function dsDay(date){
-  const el=$('dv-ds'),i=info(date);
-  if(!i){el.innerHTML='';return}
-  el.innerHTML='<div class="section-label">Data Science பாதை</div><div class="ds-card ds-today" style="margin:0 16px 18px;"><div class="ds-dnum">Day '+i.n+' / 120 · '+PH[DAYS[i.n-1].p]+'</div><div class="ds-topic" style="font-size:15px;">'+i.t+'</div><div class="ds-btns"><button class="ds-btn pri" id="dv-ds-btn">'+(i.done?'முடிந்தது ✓ (நீக்க தட்டு)':'முடிந்தது ✓')+'</button></div></div>';
-  $('dv-ds-btn').onclick=()=>toggle(i.n);
+  const el=$('dv-ds');
+  if(dk(date)!==dk(today())||prog.paused||cur()>TOTAL){el.innerHTML='';return}
+  const i=dayInfo(cur());
+  el.innerHTML='<div class="section-label">Data Science பாதை</div><div class="ds-card ds-today" style="margin:0 16px 18px;"><div class="ds-dnum">Day '+i.n+' · '+KL[i.kind]+'</div><div class="ds-topic" style="font-size:15px;">'+i.t+'</div><div class="ds-msg">'+i.task+'</div>'
+    +((i.kind==='learn'||i.kind==='mission')?'<div class="ds-btns"><button class="ds-btn pri" id="dv-ds-f">முழு ✓</button><button class="ds-btn" id="dv-ds-m">குறைந்தபட்சம் ✓</button></div>':'<div class="ds-xp">பாதை tab-ல் மதிப்பெண் பதிவு செய்.</div>')+'</div>';
+  if($('dv-ds-f')){$('dv-ds-f').onclick=()=>act(i.n,'full');$('dv-ds-m').onclick=()=>act(i.n,'min')}
 }
-window.dsInfo=info;window.dsDay=dsDay;window.dsRender=render;
-window.dsReload=()=>{start=ld('ds-start',null);doneSet=new Set(ld('ds-done',[]));build();render()};
+window.dsInfo=d=>(dk(d)===dk(today())&&!prog.paused&&cur()<=TOTAL)?{n:cur()}:null;
+window.dsDay=dsDay;window.dsRender=render;
+window.dsReload=()=>{prog=Object.assign({},DEF,ld('ds2',{}));render()};
+window.dsApi={dayInfo,xp,streak,cur,BL};
 render();
 })();
 
@@ -1668,7 +1927,7 @@ checkBadges(true);render();remind();
 const $=id=>document.getElementById(id);
 const LS=()=>localStorage;
 const orig=Storage.prototype.setItem;
-const isSK=k=>/^(event:|expense:)/.test(k)||k==='hb-habits'||k==='hb-log'||k==='hb-reset'||k==='ds-start'||k==='ds-done';
+const isSK=k=>/^(event:|expense:)/.test(k)||k==='hb-habits'||k==='hb-log'||k==='hb-reset'||k==='ds-start'||k==='ds-done'||k==='ds2';
 const rd=(k,f)=>{try{const v=LS().getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const wr=(k,v)=>orig.call(LS(),k,v);
 let ts=rd('sync-ts',{}),cfg=rd('sync-cfg',null),busy=false,timer=null,lastRun=0,cur='none';
